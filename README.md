@@ -2,8 +2,7 @@
 
 How much downtown land do U.S. cities give to surface parking, and which lots screen as redevelopment candidates?
 
-Live site: https://terbear15.github.io/downtown-parking-footprint/
-
+Live site: https://terryboxuanxu.github.io/downtown-parking-footprint/
 - **Q1 · Footprint (measurement):** surface parking area and share of downtown land in 50 downtowns.
 - **Q2 · Candidates (screening):** each lot is scored on four open-data criteria (size ≥ 1.5 acres, ≤ 0.5 mile from the downtown core, transit stop ≤ 0.25 mile, building coverage above the downtown median). Zoning is not verified yet. Scores are screening results, not recommendations.
 
