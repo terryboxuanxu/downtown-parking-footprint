@@ -41,7 +41,7 @@
   }
 
   function padFor(view) {
-    if (narrow()) { return { top: 70, bottom: (view === 'city' ? Math.round(window.innerHeight * 0.46) : 150) + 20, left: 20, right: 20 }; }
+    if (narrow()) { return { top: 70, bottom: Math.round(window.innerHeight * (view === 'city' ? 0.46 : 0.44)) + 16, left: 14, right: 14 }; }
     if (landscape()) { return { top: 60, bottom: 110, left: 330, right: 20 }; }
     // the side panel covers the left, so the map is shifted right
     return { top: 80, bottom: 190, left: 400, right: view === 'city' ? 70 : 24 };
@@ -69,7 +69,7 @@
         paint: { 'line-color': '#f5f5f7', 'line-opacity': ['interpolate', ['linear'], ['zoom'], 3, 0.14, 12, 0.72], 'line-width': ['interpolate', ['linear'], ['zoom'], 3, 0.3, 16, 3] } }
     ]
   };
-  var map = new maplibregl.Map({ container: 'map', style: style, bounds: CONUS, fitBoundsOptions: { padding: padFor('overview') }, maxBounds: LIMIT,
+  var map = new maplibregl.Map({ container: 'map', style: style, bounds: CONUS, fitBoundsOptions: { padding: padFor('overview') }, maxBounds: narrow() ? null : LIMIT, minZoom: 1.5,
     renderWorldCopies: false, attributionControl: false, dragRotate: false, pitchWithRotate: false, touchPitch: false });
   map.touchZoomRotate.disableRotation();
   map.addControl(new maplibregl.AttributionControl({ compact: true,
