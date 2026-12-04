@@ -10,26 +10,28 @@ Live site: https://terryboxuanxu.github.io/downtown-parking-footprint/
 One rule for every city: LODES 8 workplace jobs (2023; Detroit 2021) aggregated to 250 m cells, 3×3 mean ≥ 25 jobs/acre, the connected cluster containing the densest cell within 3 km of city hall, holes filled. Manhattan is a special case (whole borough).
 
 ## AI: finding lots missing from OSM
-A U-Net (MobileNet encoder) trained on NAIP aerial imagery with OSM lots as labels; spatial hold-out pixel IoU 0.32 vs 0.08 for a colour rule, 70% of lots over 1 acre found. It proposed 983 unmapped lots in 13 under-mapped downtowns; 467 are queued for human review at https://terbear15.github.io/downtown-parking-footprint/review/ . Details: `model/README.md`.
+A U-Net (MobileNet v1 encoder, 0.86 M parameters) trained in the browser with TensorFlow.js on the GPU, on NAIP aerial imagery, first with OSM lots as labels and then over eight rounds of human review (each round the model proposed lots, a person answered, the answers became training data). Real lots among proposals rose from 43% (round 1) to 92–94% (rounds 7–8); outline acceptance was about 60% under a strict standard. Only lots a person confirmed are counted, as a separate figure; a final run over all 50 downtowns found no confident lots beyond those already mapped, confirmed or reviewed. Final model: `model/final/`; full history: `model/README.md`; review tool: https://terryboxuanxu.github.io/downtown-parking-footprint/review/
 
 ## Layout
 ```
-raw/                     downloads made in the browser (LODES boundaries, OSM extracts)
+raw/                     downloads made in the browser (LODES boundaries, OSM extracts, review answers)
 python/fetch_data.py     re-downloads LODES + OSM for every city (one command)
 python/build_data.py     computes Q1 metrics and Q2 scores -> docs/data/
 java/src/SiteBuilder.java  stamps build/data dates into java/template/index.html -> docs/index.html
 docs/                    GitHub Pages site (MapLibre GL JS + OpenFreeMap tiles)
-model/                   trained U-Net (TensorFlow.js), metrics, all detections
-docs/review/             review page for model detections
+model/                   trained U-Net (TensorFlow.js): final/ plus every round, metrics, detections
+docs/review/             review tool, in-browser training pipeline (pipeline.js), figure helper
+archive/local-downloads/  files moved off the project laptop (checksums in archive/)
 docs/data/manifest.json  counts, totals and SHA-256 of every data file
 ```
 
 ## Rebuild
 ```
+python3 python/confirmed_lots.py && python3 python/ai_candidates.py
 python3 python/build_data.py
 javac -d build java/src/SiteBuilder.java && java -cp build SiteBuilder
 ```
 
 ## Data and credits
-Parking lots, buildings and transit stops © OpenStreetMap contributors (ODbL). Jobs: U.S. Census Bureau LEHD LODES 8. Base map: OpenFreeMap © OpenMapTiles. Rendering: MapLibre GL JS.
+Parking lots, buildings and transit stops © OpenStreetMap contributors (ODbL). Jobs: U.S. Census Bureau LEHD LODES 8. Base map: OpenFreeMap © OpenMapTiles. Aerial imagery: USDA NAIP via Microsoft Planetary Computer. Rendering: MapLibre GL JS; model: TensorFlow.js.
 OSM figures are a lower bound: unmapped lots are not counted.

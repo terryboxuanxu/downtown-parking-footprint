@@ -73,7 +73,9 @@
     renderWorldCopies: false, attributionControl: false, dragRotate: false, pitchWithRotate: false, touchPitch: false });
   map.touchZoomRotate.disableRotation();
   map.addControl(new maplibregl.AttributionControl({ compact: true,
-    customAttribution: '<a href="https://openfreemap.org" target="_blank">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank">OpenMapTiles</a> © <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a> · LEHD LODES' }), 'bottom-right');
+    customAttribution: 'Jobs: LEHD LODES · Imagery: USDA NAIP' }), 'bottom-right');
+  // phones: keep the credit collapsed to its (i) button so it does not cover the map
+  map.once('idle', function () { if (window.innerWidth <= 760) { var d = document.querySelector('.maplibregl-ctrl-attrib'); if (d) { d.classList.remove('maplibregl-compact-show'); d.removeAttribute('open'); } } });
 
   function resize() { try { map.resize(); } catch (e) {} measure(); }
   window.addEventListener('resize', resize);

@@ -29,7 +29,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 RAW = Path(__file__).resolve().parent.parent / "raw"
-UA = "downtown-parking-footprint/1.0 (research; github.com/terbear15)"
+UA = "downtown-parking-footprint/1.0 (research; github.com/terryboxuanxu)"
 CELL = 250.0
 ACRE = 4046.856
 THRESHOLD = 25          # jobs per acre
