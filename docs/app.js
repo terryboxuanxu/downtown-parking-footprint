@@ -70,7 +70,7 @@
     ]
   };
   var map = new maplibregl.Map({ container: 'map', style: style, bounds: CONUS, fitBoundsOptions: { padding: padFor('overview') }, maxBounds: narrow() ? null : LIMIT, minZoom: 1.5,
-    renderWorldCopies: false, attributionControl: false, dragRotate: false, pitchWithRotate: false, touchPitch: false });
+    renderWorldCopies: false, attributionControl: false, pixelRatio: Math.min(window.devicePixelRatio || 1, 2), fadeDuration: 200, dragRotate: false, pitchWithRotate: false, touchPitch: false });
   map.touchZoomRotate.disableRotation();
   map.addControl(new maplibregl.AttributionControl({ compact: true,
     customAttribution: 'Jobs: LEHD LODES · Imagery: USDA NAIP' }), 'bottom-right');
@@ -105,7 +105,7 @@
     map.addLayer({ id: 'ai-line', type: 'line', source: 'ai', minzoom: 12, paint: { 'line-color': '#f3c4a2', 'line-width': 1.4, 'line-dasharray': [2, 1.5], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 12, 0, 13, 0.9] } });
     map.addLayer({ id: 'lots-fill', type: 'fill', source: 'lots', minzoom: 12, paint: { 'fill-color': '#e9a577', 'fill-opacity': LOT_OP, 'fill-opacity-transition': { duration: 350 } } });
     map.addLayer({ id: 'lots-line', type: 'line', source: 'lots', minzoom: 12, paint: { 'line-color': '#f3c4a2', 'line-opacity': ['interpolate', ['linear'], ['zoom'], 12, 0, 13, 0.6], 'line-width': ['interpolate', ['linear'], ['zoom'], 12, 0.3, 17, 1.1] } });
-    map.addLayer({ id: 'lots-glow', type: 'line', source: 'lots', paint: { 'line-color': '#ffffff', 'line-width': 9, 'line-blur': 7, 'line-opacity': ['case', ['boolean', ['feature-state', 'sel'], false], 0.55, 0] } });
+    map.addLayer({ id: 'lots-glow', type: 'line', source: 'lots', filter: ['==', ['get', 'id'], ''], paint: { 'line-color': '#ffffff', 'line-width': 9, 'line-blur': 7, 'line-opacity': 0.55 } });
     map.addLayer({ id: 'lots-hi', type: 'line', source: 'lots', paint: { 'line-color': '#ffffff', 'line-width': 2, 'line-opacity': ['case', ['boolean', ['feature-state', 'sel'], false], 1, ['boolean', ['feature-state', 'hover'], false], 0.6, 0] } });
     map.addLayer({ id: 'core', type: 'circle', source: 'core', paint: { 'circle-radius': 6, 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-color': '#f5f5f7', 'circle-stroke-width': 1.5 } });
     map.addLayer({ id: 'city-halo', type: 'circle', source: 'cities', maxzoom: 10,
@@ -149,9 +149,15 @@
 
   /* ---------------- tooltip / toast ---------------- */
   var tipEl = $('tip');
+  var tipNext = null, tipRaf = 0;
   function tip(pt, html) {
-    if (!pt) { tipEl.classList.remove('show'); return; }
-    tipEl.innerHTML = html;
+    tipNext = pt ? [pt, html] : null;
+    if (!tipRaf) { tipRaf = requestAnimationFrame(function () { tipRaf = 0; tipNow(tipNext && tipNext[0], tipNext && tipNext[1]); }); }
+  }
+  var tipHtml = '';
+  function tipNow(pt, html) {
+    if (!pt) { tipEl.classList.remove('show'); tipHtml = ''; return; }
+    if (html !== tipHtml) { tipEl.innerHTML = html; tipHtml = html; }
     var x = pt.x + 14, y = pt.y + 14, w = tipEl.offsetWidth, h = tipEl.offsetHeight;
     if (x + w > window.innerWidth - 8) { x = pt.x - w - 14; } if (y + h > window.innerHeight - 8) { y = pt.y - h - 14; }
     tipEl.style.left = x + 'px'; tipEl.style.top = y + 'px'; tipEl.classList.add('show');
@@ -241,6 +247,13 @@
     });
   }
 
+  var prefetched = {};
+  function prefetch(e) {
+    var el = e.target.closest && e.target.closest('[data-id]'); if (!el) { return; }
+    var id = el.getAttribute('data-id'); if (!S.byId[id] || prefetched[id]) { return; }
+    prefetched[id] = 1; loadCity(id).catch(function () { delete prefetched[id]; });
+  }
+  ['pointerover', 'touchstart', 'focusin'].forEach(function (t) { document.addEventListener(t, prefetch, { passive: true }); });
   function regionOk(c) { return S.region === 'All' || c.region === S.region; }
   function syncCities() {
     if (!S.mapReady || !S.cities.length) { return; }
@@ -473,18 +486,27 @@
       if (S.mapReady) {
         map.setPaintProperty('lots-fill', 'fill-opacity', 0);     // fade the old city out before flying
         var cam = map.cameraForBounds(c.bounds, { padding: padFor('city') });
-        setTimeout(function () { if (cam && S.active === id) { map.flyTo({ center: cam.center, zoom: Math.min(cam.zoom, 15.5), duration: FLY_MS, curve: 1.8, essential: true }); } }, 180);
+        S.flyPending = id;
+        setTimeout(function () { if (S.flyPending === id) { S.flyPending = null; } if (cam && S.active === id) { map.flyTo({ center: cam.center, zoom: Math.min(cam.zoom, 15.5), duration: FLY_MS, curve: 1.8, essential: true }); } }, 180);
       }
     }
     writeHash();
     loadCity(id).then(function (d) {
       if (S.active !== id) { return; }
       renderCity(d);
-      if (S.mapReady) { setTimeout(function () { if (S.active === id) { drawCity(d); } }, first ? 220 : 0); }
+      // data that is ready before the flight starts is drawn at once; otherwise wait until the camera lands,
+      // so the map never re-tiles six sources in the middle of an animation
+      if (S.mapReady) { if (S.flyPending === id) { drawCity(d); } else { whenStill(function () { if (S.active === id) { drawCity(d); } }); } }
     }).catch(function () {
       pbody.innerHTML = '<p class="eyebrow">' + c.state + '</p><h2>' + esc(c.name) + '</h2><p class="caption">This city\'s data could not be loaded.</p><button class="btn" id="retry">Try again</button>';
       $('retry').onclick = function () { delete S.data[id]; S.active = null; selectCity(id); };
     });
+  }
+  // run fn once the camera has stopped (or right away if it is not moving)
+  function whenStill(fn) {
+    if (!map.isMoving()) { setTimeout(fn, 0); return; }
+    var done = false; function go() { if (!done) { done = true; fn(); } }
+    map.once('moveend', go); setTimeout(go, FLY_MS + 600);
   }
   function drawCity(d, jump) {
     map.getSource('outline').setData(d.outlineGeo);
@@ -683,14 +705,14 @@
   function closeLot() {
     if (popup) { var p = popup; popup = null; p.remove(); }
     lotcard.classList.remove('show');
-    if (selected && S.mapReady) { try { map.setFeatureState({ source: 'lots', id: selected }, { sel: false }); } catch (e) {} }
+    if (selected && S.mapReady) { try { map.setFeatureState({ source: 'lots', id: selected }, { sel: false }); map.setFilter('lots-glow', ['==', ['get', 'id'], '']); } catch (e) {} }
     selected = null;
   }
   function openLot(id, lngLat) {
     var d = S.data[S.active]; if (!d) { return; }
     var l = d.lotById[id]; if (!l) { return; }
     closeLot();
-    selected = id; map.setFeatureState({ source: 'lots', id: id }, { sel: true });
+    selected = id; map.setFeatureState({ source: 'lots', id: id }, { sel: true }); map.setFilter('lots-glow', ['==', ['get', 'id'], id]);
     var e = evalLot(l, d), n = nearby(l, d), f = S.f;
     function yn(v, on) { return '<span class="' + (v ? 'ok' : 'no') + '">' + (v ? 'Pass' : 'No') + (on ? '' : ' (off)') + '</span>'; }
     var link = 'https://www.openstreetmap.org/' + (id[0] === 'r' ? 'relation/' : 'way/') + id.slice(1);
