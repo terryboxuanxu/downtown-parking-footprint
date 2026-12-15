@@ -1,0 +1,198 @@
+{
+ "albuquerque-nm": {
+  "name": "Albuquerque, NM",
+  "percentage": "33%"
+ },
+ "atlanta-ga": {
+  "name": "Atlanta, GA",
+  "percentage": "26%"
+ },
+ "austin-tx": {
+  "name": "Austin, TX",
+  "percentage": "15%"
+ },
+ "baltimore-md": {
+  "name": "Baltimore, MD",
+  "percentage": "15%"
+ },
+ "birmingham-al": {
+  "name": "Birmingham, AL",
+  "percentage": "30%"
+ },
+ "boston-ma": {
+  "name": "Boston, MA",
+  "percentage": "6%"
+ },
+ "buffalo-ny": {
+  "name": "Buffalo, NY",
+  "percentage": "30%"
+ },
+ "charlotte-nc": {
+  "name": "Charlotte, NC",
+  "percentage": "26%"
+ },
+ "chicago-il": {
+  "name": "Chicago, IL",
+  "percentage": "7%"
+ },
+ "cincinnati-oh": {
+  "name": "Cincinnati, OH",
+  "percentage": "21%"
+ },
+ "cleveland-oh": {
+  "name": "Cleveland, OH",
+  "percentage": "25%"
+ },
+ "columbus-oh": {
+  "name": "Columbus, OH",
+  "percentage": "27%"
+ },
+ "dallas-tx": {
+  "name": "Dallas, TX",
+  "percentage": "27%"
+ },
+ "denver-co": {
+  "name": "Denver, CO",
+  "percentage": "17%"
+ },
+ "detroit-mi": {
+  "name": "Detroit, MI",
+  "percentage": "31%"
+ },
+ "el-paso-tx": {
+  "name": "El Paso, TX",
+  "percentage": "23%"
+ },
+ "hartford-ct": {
+  "name": "Hartford, CT",
+  "percentage": "26%"
+ },
+ "houston-tx": {
+  "name": "Houston, TX",
+  "percentage": "25%"
+ },
+ "indianapolis-in": {
+  "name": "Indianapolis, IN",
+  "percentage": "27%"
+ },
+ "jacksonville-fl": {
+  "name": "Jacksonville, FL",
+  "percentage": "26%"
+ },
+ "kansas-city-mo": {
+  "name": "Kansas City, MO",
+  "percentage": "29%"
+ },
+ "las-vegas-nv": {
+  "name": "Las Vegas, NV",
+  "percentage": "33%"
+ },
+ "los-angeles-ca": {
+  "name": "Los Angeles, CA",
+  "percentage": "23%"
+ },
+ "louisville-ky": {
+  "name": "Louisville, KY",
+  "percentage": "30%"
+ },
+ "memphis-tn": {
+  "name": "Memphis, TN",
+  "percentage": "27%"
+ },
+ "miami-fl": {
+  "name": "Miami, FL",
+  "percentage": "18%"
+ },
+ "milwaukee-wi": {
+  "name": "Milwaukee, WI",
+  "percentage": "20%"
+ },
+ "minneapolis-mn": {
+  "name": "Minneapolis, MN",
+  "percentage": "19%"
+ },
+ "nashville-tn": {
+  "name": "Nashville, TN",
+  "percentage": "24%"
+ },
+ "new-orleans-la": {
+  "name": "New Orleans, LA",
+  "percentage": "21%"
+ },
+ "oklahoma-city-ok": {
+  "name": "Oklahoma City, OK",
+  "percentage": "25%"
+ },
+ "omaha-ne": {
+  "name": "Omaha, NE",
+  "percentage": "23%"
+ },
+ "orlando-fl": {
+  "name": "Orlando, FL",
+  "percentage": "33%"
+ },
+ "philadelphia-pa": {
+  "name": "Philadelphia, PA",
+  "percentage": "14%"
+ },
+ "phoenix-az": {
+  "name": "Phoenix, AZ",
+  "percentage": "22%"
+ },
+ "pittsburgh-pa": {
+  "name": "Pittsburgh, PA",
+  "percentage": "16%"
+ },
+ "portland-or": {
+  "name": "Portland, OR",
+  "percentage": "11%"
+ },
+ "raleigh-nc": {
+  "name": "Raleigh, NC",
+  "percentage": "25%"
+ },
+ "richmond-va": {
+  "name": "Richmond, VA",
+  "percentage": "25%"
+ },
+ "sacramento-ca": {
+  "name": "Sacramento, CA",
+  "percentage": "16%"
+ },
+ "salt-lake-city-ut": {
+  "name": "Salt Lake City, UT",
+  "percentage": "29%"
+ },
+ "san-antonio-tx": {
+  "name": "San Antonio, TX",
+  "percentage": "29%"
+ },
+ "san-diego-ca": {
+  "name": "San Diego, CA",
+  "percentage": "13%"
+ },
+ "san-francisco-ca": {
+  "name": "San Francisco, CA",
+  "percentage": "3%"
+ },
+ "seattle-wa": {
+  "name": "Seattle, WA",
+  "percentage": "9%"
+ },
+ "st-louis-mo": {
+  "name": "St. Louis, MO",
+  "percentage": "27%"
+ },
+ "tampa-fl": {
+  "name": "Tampa, FL",
+  "percentage": "29%"
+ },
+ "tucson-az": {
+  "name": "Tucson, AZ",
+  "percentage": "18%"
+ },
+ "washington-dc": {
+  "name": "Washington, DC",
+  "percentage": "4%"
+ }
+}

@@ -575,6 +575,37 @@
   }
   function renderMode(d) { if (S.mode === 'footprint') { footprint(d); } else { candidates(d); } }
 
+  /* PRN benchmark (data/benchmark.json, built by python/prn_benchmark.py) */
+  S.bench = null;
+  function loadBench() {
+    if (S.benchP) { return S.benchP; }
+    S.benchP = fetch('data/benchmark.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!j) { return null; }
+      S.bench = { byId: {}, all: j }; j.cities.forEach(function (x) { S.bench.byId[x.id] = x; });
+      renderBenchTable();
+      var b = $('bench-row'); if (b && S.active) { b.outerHTML = benchHtml(S.active); }
+      return S.bench;
+    }).catch(function () { return null; });
+    return S.benchP;
+  }
+  function benchHtml(id) {
+    var x = S.bench && S.bench.byId[id];
+    if (!x) { return '<div id="bench-row"></div>'; }
+    return '<div id="bench-row" class="note" style="margin:-4px 0 14px">Parking Reform Network method on this data: <b style="color:var(--ink)">' + pct(x.prnMethodOurData) + '</b> (rank ' + x.rankPrnMethod + ' of ' + S.bench.all.cities.length +
+      ') · PRN published: <b style="color:var(--ink)">' + pct(x.prnPublished, 0) + '</b>. Different boundary and includes garages; see Method.</div>';
+  }
+  function renderBenchTable() {
+    var t = $('benchtable'); if (!t || !S.bench) { return; }
+    var j = S.bench.all, s = j.summary;
+    $('benchsum').innerHTML = 'Rank agreement with PRN across ' + j.cities.length + ' cities (Spearman): <b>' + s.prnMethodOurData.spearman.toFixed(2) + '</b> with PRN\'s method on our data, ' +
+      s.siteShare.spearman.toFixed(2) + ' for this site\'s own measure. Average gap: ' + fmt(s.prnMethodOurData.meanDiffPts, 1) + ' vs ' + fmt(s.siteShare.meanDiffPts, 1) + ' points.';
+    t.innerHTML = '<tr><th>City</th><th class="num">PRN published</th><th class="num">PRN method, our data</th><th class="num">This site</th><th class="num">PRN rank (of ' + j.nationalCount + ')</th></tr>' +
+      j.cities.slice().sort(function (a, b) { return b.prnPublished - a.prnPublished || b.prnMethodOurData - a.prnMethodOurData; }).map(function (x) {
+        return '<tr><td>' + esc(x.name) + '</td><td class="num">' + pct(x.prnPublished, 0) + '</td><td class="num">' + pct(x.prnMethodOurData) + '</td><td class="num">' + pct(x.siteShare) + '</td><td class="num">' + x.prnNationalRank + '</td></tr>';
+      }).join('');
+  }
+  loadBench();
+
   function footprint(d) {
     var s = d.stats, b = s.bins, c = S.byId[d.id];
     var maxA = Math.max(b.lt0_5.acres, b['0_5to2'].acres, b.gt2.acres, 0.01);
@@ -583,6 +614,7 @@
     $('mb').innerHTML = '<div class="big"><span id="bn">0</span><small>%</small></div>' +
       '<p class="caption">of downtown land is mapped surface parking <span class="tag">Measurement</span></p>' +
       '<div class="compare"><span>Rank <b>' + c.rank + '</b> of ' + S.cities.length + '</span><span><b>' + (diff >= 0 ? '+' : '−') + fmt(Math.abs(diff), 1) + '</b> pts vs median</span></div>' +
+      benchHtml(d.id) +
       '<div class="group"><div class="grid2">' +
       '<div class="cellk"><div class="k">Parking area</div><div class="v"><span id="ba">0</span><small>acres</small></div></div>' +
       '<div class="cellk"><div class="k">Football fields</div><div class="v"><span id="bf">0</span><small>fields</small></div></div>' +

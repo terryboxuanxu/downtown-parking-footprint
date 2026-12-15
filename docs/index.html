@@ -81,7 +81,7 @@
     /* phones and "reduce transparency": solid panels instead of live blur over the map */
     @media (max-width: 760px), (prefers-reduced-transparency: reduce) {
       .glass, .maplibregl-popup-content, .tip, .sugg { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-      .glass { background: #1c1c1f; } .tip, .sugg { background: rgba(36,36,40,.96); }
+      .glass, .sheet .body.glass, .maplibregl-popup .maplibregl-popup-content { background: #1c1c1f; } .tip, .sugg { background: rgba(36,36,40,.96); }
     }
     .hero.out { transform: translateY(-100%); transition-duration: .85s; }
     .progress { position: absolute; top: 0; left: 0; height: 2px; width: 0; background: var(--ink); opacity: .7; transition: width .4s var(--ease), opacity .6s ease .3s; }
@@ -415,6 +415,11 @@ tp.innerHTML='<b>Round '+r+'</b> · '+d[2]+' proposals<br>Real lots '+d[0]+'%'+(
 function hide(){cur=0;tp.style.display='none';vx.setAttribute('visibility','hidden');}
 sv.querySelectorAll('.hz').forEach(function(h){h.addEventListener('mouseenter',function(){show(h);});h.addEventListener('click',function(e){e.stopPropagation();if(cur===+h.getAttribute('data-r')){hide();}else{show(h);}});});
 sv.addEventListener('mouseleave',hide);document.addEventListener('click',function(e){if(!sv.contains(e.target))hide();});})();</script>
+    <h4>Benchmark: Parking Reform Network</h4>
+    <p>The <a href="https://parkingreform.org/resources/parking-lot-map/" target="_blank" rel="noopener">Parking Reform Network (PRN) parking lot map</a> is the most cited national comparison. It measures a different thing: a zoning-based "central city" boundary, surface lots <i>and</i> above-ground garages, divided by 75% of the boundary area (25% is assumed to be streets). Recomputing that ratio from PRN's published lot polygons reproduces all 49 of its figures for the cities we share, so we applied the same rule to this project's data (OSM parking except underground, plus reviewer-confirmed AI lots) inside PRN's boundaries. This is a check of the data, not a replacement for the measurement above.</p>
+    <p id="benchsum" class="caption"></p>
+    <table id="benchtable"></table>
+    <p class="note">PRN figures are published as whole percentages, so ties are common. Remaining gaps are mostly lots PRN traced by hand that OpenStreetMap lacks (e.g. Orlando, Las Vegas). Script: <code>python/prn_benchmark.py</code>; PRN data (MIT License) in <code>raw/prn/</code>.</p>
     <h4>Reproducibility</h4>
     <p><code>python/fetch_data.py</code> re-downloads LODES and OSM; <code>python/build_data.py</code> computes every figure and writes <code>data/manifest.json</code> (counts, totals and SHA-256 of each file). Build 2026-12-04.</p>
   </div></section>
@@ -452,6 +457,6 @@ sv.addEventListener('mouseleave',hide);document.addEventListener('click',functio
   </div></section>
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" crossorigin></script>
-  <script src="app.js?v=5a4e1f2fb3"></script>
+  <script src="app.js?v=0ed6e98b27"></script>
 </body>
 </html>

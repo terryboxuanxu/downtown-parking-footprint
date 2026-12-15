@@ -1,0 +1,434 @@
+{
+ "albany-ny": {
+  "name": "Albany, NY",
+  "percentage": "29%"
+ },
+ "albuquerque-nm": {
+  "name": "Albuquerque, NM",
+  "percentage": "33%"
+ },
+ "allentown-pa": {
+  "name": "Allentown, PA",
+  "percentage": "27%"
+ },
+ "anaheim-ca": {
+  "name": "Anaheim, CA",
+  "percentage": "33%"
+ },
+ "anchorage-ak": {
+  "name": "Anchorage, AK",
+  "percentage": "34%"
+ },
+ "arcata-ca": {
+  "name": "Arcata, CA",
+  "percentage": "26%"
+ },
+ "arlington-tx": {
+  "name": "Arlington, TX",
+  "percentage": "39%"
+ },
+ "atlanta-ga": {
+  "name": "Atlanta, GA",
+  "percentage": "26%"
+ },
+ "aurora-co": {
+  "name": "Aurora, CO",
+  "percentage": "28%"
+ },
+ "austin-tx": {
+  "name": "Austin, TX",
+  "percentage": "15%"
+ },
+ "bakersfield-ca": {
+  "name": "Bakersfield, CA",
+  "percentage": "26%"
+ },
+ "baltimore-md": {
+  "name": "Baltimore, MD",
+  "percentage": "15%"
+ },
+ "baton-rouge-la": {
+  "name": "Baton Rouge, LA",
+  "percentage": "33%"
+ },
+ "birmingham-al": {
+  "name": "Birmingham, AL",
+  "percentage": "30%"
+ },
+ "boston-ma": {
+  "name": "Boston, MA",
+  "percentage": "6%"
+ },
+ "buffalo-ny": {
+  "name": "Buffalo, NY",
+  "percentage": "30%"
+ },
+ "charleston-sc": {
+  "name": "Charleston, SC",
+  "percentage": "23%"
+ },
+ "charlotte-nc": {
+  "name": "Charlotte, NC",
+  "percentage": "26%"
+ },
+ "chicago-il": {
+  "name": "Chicago, IL",
+  "percentage": "7%"
+ },
+ "cincinnati-oh": {
+  "name": "Cincinnati, OH",
+  "percentage": "21%"
+ },
+ "cleveland-oh": {
+  "name": "Cleveland, OH",
+  "percentage": "25%"
+ },
+ "colorado-springs-co": {
+  "name": "Colorado Springs, CO",
+  "percentage": "21%"
+ },
+ "columbia-sc": {
+  "name": "Columbia, SC",
+  "percentage": "37%"
+ },
+ "columbus-oh": {
+  "name": "Columbus, OH",
+  "percentage": "27%"
+ },
+ "corpus-christi-tx": {
+  "name": "Corpus Christi, TX",
+  "percentage": "33%"
+ },
+ "dallas-tx": {
+  "name": "Dallas, TX",
+  "percentage": "27%"
+ },
+ "dayton-oh": {
+  "name": "Dayton, OH",
+  "percentage": "29%"
+ },
+ "denver-co": {
+  "name": "Denver, CO",
+  "percentage": "17%"
+ },
+ "des-moines-ia": {
+  "name": "Des Moines, IA",
+  "percentage": "26%"
+ },
+ "detroit-mi": {
+  "name": "Detroit, MI",
+  "percentage": "31%"
+ },
+ "east-palo-alto-ca": {
+  "name": "East Palo Alto, CA",
+  "percentage": "15%"
+ },
+ "el-paso-tx": {
+  "name": "El Paso, TX",
+  "percentage": "23%"
+ },
+ "fayetteville-ar": {
+  "name": "Fayetteville, AR",
+  "percentage": "29%"
+ },
+ "fort-myers-fl": {
+  "name": "Fort Myers, FL",
+  "percentage": "30%"
+ },
+ "fort-worth-tx": {
+  "name": "Fort Worth, TX",
+  "percentage": "29%"
+ },
+ "fresno-ca": {
+  "name": "Fresno, CA",
+  "percentage": "34%"
+ },
+ "grand-rapids-mi": {
+  "name": "Grand Rapids, MI",
+  "percentage": "28%"
+ },
+ "greensboro-nc": {
+  "name": "Greensboro, NC",
+  "percentage": "31%"
+ },
+ "harrisburg-pa": {
+  "name": "Harrisburg, PA",
+  "percentage": "30%"
+ },
+ "hartford-ct": {
+  "name": "Hartford, CT",
+  "percentage": "26%"
+ },
+ "henderson-nv": {
+  "name": "Henderson, NV",
+  "percentage": "28%"
+ },
+ "honolulu-hi": {
+  "name": "Honolulu, HI",
+  "percentage": "18%"
+ },
+ "houston-tx": {
+  "name": "Houston, TX",
+  "percentage": "25%"
+ },
+ "indianapolis-in": {
+  "name": "Indianapolis, IN",
+  "percentage": "27%"
+ },
+ "jacksonville-fl": {
+  "name": "Jacksonville, FL",
+  "percentage": "26%"
+ },
+ "jersey-city-nj": {
+  "name": "Jersey City, NJ",
+  "percentage": "25%"
+ },
+ "kansas-city-mo": {
+  "name": "Kansas City, MO",
+  "percentage": "29%"
+ },
+ "knoxville-tn": {
+  "name": "Knoxville, TN",
+  "percentage": "27%"
+ },
+ "las-vegas-nv": {
+  "name": "Las Vegas, NV",
+  "percentage": "33%"
+ },
+ "lexington-ky": {
+  "name": "Lexington, KY",
+  "percentage": "38%"
+ },
+ "lincoln-ne": {
+  "name": "Lincoln, NE",
+  "percentage": "27%"
+ },
+ "little-rock-ar": {
+  "name": "Little Rock, AR",
+  "percentage": "34%"
+ },
+ "long-beach-ca": {
+  "name": "Long Beach, CA",
+  "percentage": "18%"
+ },
+ "los-angeles-ca": {
+  "name": "Los Angeles, CA",
+  "percentage": "23%"
+ },
+ "louisville-ky": {
+  "name": "Louisville, KY",
+  "percentage": "30%"
+ },
+ "madison-wi": {
+  "name": "Madison, WI",
+  "percentage": "16%"
+ },
+ "mcallen-tx": {
+  "name": "McAllen, TX",
+  "percentage": "28%"
+ },
+ "melbourne-fl": {
+  "name": "Melbourne, FL",
+  "percentage": "35%"
+ },
+ "memphis-tn": {
+  "name": "Memphis, TN",
+  "percentage": "27%"
+ },
+ "menlo-park-ca": {
+  "name": "Menlo Park, CA",
+  "percentage": "28%"
+ },
+ "mesa-az": {
+  "name": "Mesa, AZ",
+  "percentage": "32%"
+ },
+ "miami-fl": {
+  "name": "Miami, FL",
+  "percentage": "18%"
+ },
+ "milwaukee-wi": {
+  "name": "Milwaukee, WI",
+  "percentage": "20%"
+ },
+ "minneapolis-mn": {
+  "name": "Minneapolis, MN",
+  "percentage": "19%"
+ },
+ "nashville-tn": {
+  "name": "Nashville, TN",
+  "percentage": "24%"
+ },
+ "new-haven-ct": {
+  "name": "New Haven, CT",
+  "percentage": "34%"
+ },
+ "new-orleans-la": {
+  "name": "New Orleans, LA",
+  "percentage": "21%"
+ },
+ "new-york-ny": {
+  "name": "New York, NY",
+  "percentage": "0.4%"
+ },
+ "newark-nj": {
+  "name": "Newark, NJ",
+  "percentage": "28%"
+ },
+ "norfolk-va": {
+  "name": "Norfolk, VA",
+  "percentage": "24%"
+ },
+ "oakland-ca": {
+  "name": "Oakland, CA",
+  "percentage": "14%"
+ },
+ "oklahoma-city-ok": {
+  "name": "Oklahoma City, OK",
+  "percentage": "25%"
+ },
+ "omaha-ne": {
+  "name": "Omaha, NE",
+  "percentage": "23%"
+ },
+ "orlando-fl": {
+  "name": "Orlando, FL",
+  "percentage": "33%"
+ },
+ "philadelphia-pa": {
+  "name": "Philadelphia, PA",
+  "percentage": "14%"
+ },
+ "phoenix-az": {
+  "name": "Phoenix, AZ",
+  "percentage": "22%"
+ },
+ "pittsburgh-pa": {
+  "name": "Pittsburgh, PA",
+  "percentage": "16%"
+ },
+ "portland-or": {
+  "name": "Portland, OR",
+  "percentage": "11%"
+ },
+ "providence-ri": {
+  "name": "Providence, RI",
+  "percentage": "27%"
+ },
+ "raleigh-nc": {
+  "name": "Raleigh, NC",
+  "percentage": "25%"
+ },
+ "richmond-va": {
+  "name": "Richmond, VA",
+  "percentage": "25%"
+ },
+ "riverside-ca": {
+  "name": "Riverside, CA",
+  "percentage": "34%"
+ },
+ "rochester-ny": {
+  "name": "Rochester, NY",
+  "percentage": "28%"
+ },
+ "sacramento-ca": {
+  "name": "Sacramento, CA",
+  "percentage": "16%"
+ },
+ "saint-paul-mn": {
+  "name": "Saint Paul, MN",
+  "percentage": "18%"
+ },
+ "salt-lake-city-ut": {
+  "name": "Salt Lake City, UT",
+  "percentage": "29%"
+ },
+ "san-antonio-tx": {
+  "name": "San Antonio, TX",
+  "percentage": "29%"
+ },
+ "san-bernardino-ca": {
+  "name": "San Bernardino, CA",
+  "percentage": "49%"
+ },
+ "san-diego-ca": {
+  "name": "San Diego, CA",
+  "percentage": "13%"
+ },
+ "san-francisco-ca": {
+  "name": "San Francisco, CA",
+  "percentage": "3%"
+ },
+ "san-jose-ca": {
+  "name": "San Jose, CA",
+  "percentage": "18%"
+ },
+ "san-juan-pr": {
+  "name": "San Juan, PR",
+  "percentage": "41%"
+ },
+ "san-mateo-ca": {
+  "name": "San Mateo, CA",
+  "percentage": "22%"
+ },
+ "santa-ana-ca": {
+  "name": "Santa Ana, CA",
+  "percentage": "20%"
+ },
+ "santa-barbara-ca": {
+  "name": "Santa Barbara, CA",
+  "percentage": "27%"
+ },
+ "sarasota-fl": {
+  "name": "Sarasota, FL",
+  "percentage": "29%"
+ },
+ "seattle-wa": {
+  "name": "Seattle, WA",
+  "percentage": "9%"
+ },
+ "st-louis-mo": {
+  "name": "St. Louis, MO",
+  "percentage": "27%"
+ },
+ "st-petersburg-fl": {
+  "name": "St. Petersburg, FL",
+  "percentage": "28%"
+ },
+ "stockton-ca": {
+  "name": "Stockton, CA",
+  "percentage": "23%"
+ },
+ "tampa-fl": {
+  "name": "Tampa, FL",
+  "percentage": "29%"
+ },
+ "toledo-oh": {
+  "name": "Toledo, OH",
+  "percentage": "27%"
+ },
+ "tucson-az": {
+  "name": "Tucson, AZ",
+  "percentage": "18%"
+ },
+ "tulsa-ok": {
+  "name": "Tulsa, OK",
+  "percentage": "31%"
+ },
+ "virginia-beach-va": {
+  "name": "Virginia Beach, VA",
+  "percentage": "36%"
+ },
+ "washington-dc": {
+  "name": "Washington, DC",
+  "percentage": "4%"
+ },
+ "wichita-ks": {
+  "name": "Wichita, KS",
+  "percentage": "35%"
+ },
+ "worcester-ma": {
+  "name": "Worcester, MA",
+  "percentage": "35%"
+ }
+}
