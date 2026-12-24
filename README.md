@@ -29,6 +29,7 @@ docs/data/manifest.json  counts, totals and SHA-256 of every data file
 ```
 python3 python/confirmed_lots.py && python3 python/ai_candidates.py
 python3 python/build_data.py
+python3 python/prn_benchmark.py   # optional: Parking Reform Network benchmark -> docs/data/benchmark.json (needs shapely, pyproj)
 javac -d build java/src/SiteBuilder.java && java -cp build SiteBuilder
 ```
 

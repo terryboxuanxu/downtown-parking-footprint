@@ -13,6 +13,10 @@
   <meta property="og:description" content="How much downtown land U.S. cities give to surface parking, measured lot by lot from open data.">
   <meta name="theme-color" content="#0f0f11">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231c1c1f'/%3E%3Cg fill='%23f5f5f7' fill-opacity='.35'%3E%3Crect x='6' y='6' width='6' height='6' rx='1.5'/%3E%3Crect x='13' y='6' width='6' height='6' rx='1.5'/%3E%3Crect x='20' y='6' width='6' height='6' rx='1.5'/%3E%3Crect x='6' y='13' width='6' height='6' rx='1.5'/%3E%3Crect x='20' y='13' width='6' height='6' rx='1.5'/%3E%3Crect x='6' y='20' width='6' height='6' rx='1.5'/%3E%3Crect x='13' y='20' width='6' height='6' rx='1.5'/%3E%3C/g%3E%3Crect x='13' y='13' width='13' height='13' rx='2' fill='%23e9a577'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="preload" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" as="script" crossorigin>
+  <link rel="preload" href="data/index.json" as="fetch" crossorigin>
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
   <style>
     /* One palette: graphite neutrals, one warm accent (surface lots), one cool accent (candidates). */
@@ -34,7 +38,7 @@
     #map { position: fixed; inset: 0; background: radial-gradient(120% 90% at 50% 0%, var(--g2) 0%, var(--g0) 70%); }
 
     .glass { background: var(--glass); border: .5px solid var(--line-2); border-radius: var(--r-panel);
-      -webkit-backdrop-filter: saturate(180%) blur(30px); backdrop-filter: saturate(180%) blur(30px);
+      -webkit-backdrop-filter: saturate(160%) blur(18px); backdrop-filter: saturate(160%) blur(18px);
       box-shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 20px 60px rgba(0,0,0,.35); }
     .eyebrow { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin: 0; font-weight: 500; }
     .tag { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; border: .5px solid var(--line-2); color: var(--ink-2); white-space: nowrap; }
@@ -70,6 +74,15 @@
       -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
       transform: translateY(-100%); transition: transform 1.1s var(--ease); }
     .hero.in { transform: translateY(0); }
+    /* the full-screen blur is the most expensive thing on the page: drop it while the cover slides away */
+    .hero { will-change: transform; transition: transform 1.1s var(--ease), background-color .25s; }
+    .hero.out { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(15,15,17,.88); }
+    body.entered .hero { visibility: hidden; transition: transform 1.1s var(--ease), visibility 0s 1.1s; }
+    /* phones and "reduce transparency": solid panels instead of live blur over the map */
+    @media (max-width: 760px), (prefers-reduced-transparency: reduce) {
+      .glass, .maplibregl-popup-content, .tip, .sugg { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+      .glass, .sheet .body.glass, .maplibregl-popup .maplibregl-popup-content { background: #1c1c1f; } .tip, .sugg { background: rgba(36,36,40,.96); }
+    }
     .hero.out { transform: translateY(-100%); transition-duration: .85s; }
     .progress { position: absolute; top: 0; left: 0; height: 2px; width: 0; background: var(--ink); opacity: .7; transition: width .4s var(--ease), opacity .6s ease .3s; }
     .hero-inner { width: min(780px, 100%); text-align: center; opacity: 0; transform: translateY(14px); transition: opacity .8s ease .55s, transform .8s var(--ease) .55s; }
@@ -166,7 +179,7 @@
     .search input::placeholder { color: var(--ink-3); }
     .search svg { position: absolute; left: 9px; top: 50%; width: 14px; height: 14px; transform: translateY(-50%); stroke: var(--ink-3); fill: none; stroke-width: 2; }
     .sugg { position: absolute; left: 0; right: 0; bottom: calc(100% + 6px); background: var(--glass-2); border: .5px solid var(--line-2); border-radius: 12px; padding: 4px; display: none; max-height: 260px; overflow-y: auto;
-      -webkit-backdrop-filter: blur(30px); backdrop-filter: blur(30px); min-width: 200px; }
+      -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); min-width: 200px; }
     .sugg.show { display: block; }
     .sugg button { display: block; width: 100%; text-align: left; border: 0; background: transparent; padding: 8px 10px; border-radius: 8px; font-size: 13px; }
     .sugg button:hover, .sugg button.hi { background: rgba(255,255,255,.1); }
@@ -189,7 +202,7 @@
 
     /* ---------- tooltip, toast, lot card ---------- */
     .tip { position: fixed; z-index: 60; pointer-events: none; background: var(--glass-2); border: .5px solid var(--line-2); border-radius: 10px; padding: 7px 10px; font-size: 12px; line-height: 1.45; color: var(--ink); max-width: 260px;
-      -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); opacity: 0; transform: translateY(4px); transition: opacity .15s, transform .15s; box-shadow: 0 10px 30px rgba(0,0,0,.35); left: 0; top: 0; }
+      -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); opacity: 0; transform: translateY(4px); transition: opacity .15s, transform .15s; box-shadow: 0 10px 30px rgba(0,0,0,.35); left: 0; top: 0; }
     .tip.show { opacity: 1; transform: none; }
     .toast { position: fixed; z-index: 50; top: 74px; left: 50%; transform: translate(-50%, -10px); opacity: 0; pointer-events: none; transition: opacity .3s, transform .3s var(--ease); padding: 9px 14px; font-size: 12.5px; border-radius: 999px; }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
@@ -202,7 +215,7 @@
     .pp .near { margin-top: 10px; padding: 9px 11px; border-radius: 10px; background: rgba(169,212,230,.1); font-size: 12px; color: var(--ink-2); line-height: 1.45; }
     .ok { color: var(--cand); } .no { color: var(--ink-3); }
     .maplibregl-popup-content { background: var(--glass-2); color: var(--ink); border: .5px solid var(--line-2); border-radius: 18px; padding: 16px 18px 12px; font-family: var(--font); min-width: 260px;
-      -webkit-backdrop-filter: blur(30px) saturate(180%); backdrop-filter: blur(30px) saturate(180%); box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+      -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); box-shadow: 0 20px 60px rgba(0,0,0,.45); }
     .maplibregl-popup-tip { display: none; }
     .maplibregl-popup-close-button { color: var(--ink-2); font-size: 20px; right: 8px; top: 6px; border-radius: 999px; width: 26px; height: 26px; }
     .maplibregl-popup-close-button:hover { background: rgba(255,255,255,.08); }
@@ -402,6 +415,11 @@ tp.innerHTML='<b>Round '+r+'</b> · '+d[2]+' proposals<br>Real lots '+d[0]+'%'+(
 function hide(){cur=0;tp.style.display='none';vx.setAttribute('visibility','hidden');}
 sv.querySelectorAll('.hz').forEach(function(h){h.addEventListener('mouseenter',function(){show(h);});h.addEventListener('click',function(e){e.stopPropagation();if(cur===+h.getAttribute('data-r')){hide();}else{show(h);}});});
 sv.addEventListener('mouseleave',hide);document.addEventListener('click',function(e){if(!sv.contains(e.target))hide();});})();</script>
+    <h4>Benchmark: Parking Reform Network</h4>
+    <p>The <a href="https://parkingreform.org/resources/parking-lot-map/" target="_blank" rel="noopener">Parking Reform Network (PRN) parking lot map</a> is the most cited national comparison. It measures a different thing: a zoning-based "central city" boundary, surface lots <i>and</i> above-ground garages, divided by 75% of the boundary area (25% is assumed to be streets). Recomputing that ratio from PRN's published lot polygons reproduces all 49 of its figures for the cities we share, so we applied the same rule to this project's data (OSM parking except underground, plus reviewer-confirmed AI lots) inside PRN's boundaries. This is a check of the data, not a replacement for the measurement above.</p>
+    <p id="benchsum" class="caption"></p>
+    <table id="benchtable"></table>
+    <p class="note">PRN figures are published as whole percentages, so ties are common. Remaining gaps are mostly lots PRN traced by hand that OpenStreetMap lacks (e.g. Orlando, Las Vegas). Script: <code>python/prn_benchmark.py</code>; PRN data (MIT License) in <code>raw/prn/</code>.</p>
     <h4>Reproducibility</h4>
     <p><code>python/fetch_data.py</code> re-downloads LODES and OSM; <code>python/build_data.py</code> computes every figure and writes <code>data/manifest.json</code> (counts, totals and SHA-256 of each file). Build {{BUILD_DATE}}.</p>
   </div></section>
@@ -438,7 +456,7 @@ sv.addEventListener('mouseleave',hide);document.addEventListener('click',functio
     <p style="font-size:12px;color:var(--ink-3)">Build {{BUILD_DATE}} · Lots fetched {{DATA_DATE}}</p>
   </div></section>
 
-  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" crossorigin></script>
   <script src="app.js?v={{APP_VERSION}}"></script>
 </body>
 </html>
