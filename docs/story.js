@@ -517,9 +517,13 @@
     var col = a.querySelector('.s-col'), kids = [].slice.call(col.children);
     var label = col.querySelector('.s-label'), title = col.querySelector('.s-title'), words = a.querySelectorAll('.s-w');
     var rest = kids.filter(function (k) { return k !== label && k !== title && !k.hidden; });
-    t.set(kids, { autoAlpha: 1, y: 0 }, 0);
+    // every group stays hidden until its own tween starts (fromTo renders its start state at once),
+    // so the new slide never flashes on screen before it animates in
     t.fromTo(label, { autoAlpha: 0, y: 12 * dir }, { autoAlpha: 1, y: 0, duration: 0.5, ease: 'power2.out' }, at);
-    if (words.length) { t.fromTo(words, { yPercent: 118 * dir }, { yPercent: 0, duration: 0.95, ease: 'power4.out', stagger: 0.045 }, at + 0.04); }
+    if (words.length) {
+      t.set(title, { autoAlpha: 1, y: 0 }, at);
+      t.fromTo(words, { yPercent: 118 * dir }, { yPercent: 0, duration: 0.95, ease: 'power4.out', stagger: 0.045 }, at + 0.04);
+    }
     else { t.fromTo(title, { autoAlpha: 0, y: 24 * dir }, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out' }, at + 0.04); }
     if (rest.length) { t.fromTo(rest, { autoAlpha: 0, y: 22 * dir }, { autoAlpha: 1, y: 0, duration: 0.75, ease: 'power3.out', stagger: 0.09 }, at + 0.32); }
     var c0 = at + 0.5;
@@ -553,7 +557,9 @@
     tl = G.timeline();
     if (from && from !== to) {
       from.classList.add('leaving');
-      tl.to(kidsOf(from), { y: -34 * dir, autoAlpha: 0, duration: 0.42, ease: 'power2.in', stagger: 0.025 }, 0);
+      // fade early, move late: the old text is mostly gone before the new headline rises
+      tl.to(kidsOf(from), { y: -34 * dir, duration: 0.42, ease: 'power2.in', stagger: 0.02 }, 0);
+      tl.to(kidsOf(from), { autoAlpha: 0, duration: 0.3, ease: 'power1.out', stagger: 0.02 }, 0);
       tl.add(function () { from.classList.remove('on', 'leaving'); settle(from); }, 0.5);
       animateIn(tl, to, dir, 0.24);
     } else { animateIn(tl, to, dir, 0); }
