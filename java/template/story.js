@@ -218,7 +218,7 @@
       body: function () {
         return P('Pick a city, turn on the walk zones around its stations, and change the screening thresholds. Every figure traces back to open data and a script in the repository.') +
           '<div class="s-btns"><button class="s-glass s-btn primary" data-act="map">Open the map ' + ICON_ARROW + '</button>' +
-          '<a class="s-glass s-btn" href="case-study/">Case study</a><button class="s-glass s-btn" data-act="method">Method</button>' +
+          '<a class="s-glass s-btn" href="case-study/index.html">Case study</a><button class="s-glass s-btn" data-act="method">Method</button>' +
           '<a class="s-glass s-btn" href="data/summary.csv" download>Data (CSV)</a></div>' +
           src('Code and data: <a href="https://github.com/terryboxuanxu/downtown-parking-footprint" target="_blank" rel="noopener">github.com/terryboxuanxu/downtown-parking-footprint</a>');
       } }
