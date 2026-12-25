@@ -1,5 +1,7 @@
 /* Downtown Parking Footprint - map application.
-   Data: docs/data/index.json and docs/data/cities/<id>.json, built by python/build_data.py. */
+   Data: docs/data/index.json and docs/data/cities/<id>.json (python/build_data.py),
+   docs/data/transit.json and planning.json (python/transit_planning.py), benchmark.json (python/prn_benchmark.py).
+   The guided story in front of the map is story.js; it drives the map through window.DPF (end of this file). */
 (function () {
   'use strict';
   var CONUS = [[-124.8, 24.4], [-66.9, 49.4]];
@@ -9,7 +11,8 @@
   var DEFAULTS = { size: 1.5, core: 0.5, transit: 0.25, density: 1.0, rail: false, on: { size: true, core: true, transit: true, density: true } };
 
   var S = { cities: [], byId: {}, data: {}, medianShare: 0, active: null, mode: 'footprint', mapReady: false,
-    f: JSON.parse(JSON.stringify(DEFAULTS)), sort: 'score', page: 0, bin: null, rankBy: 'share', region: 'All', entered: false };
+    f: JSON.parse(JSON.stringify(DEFAULTS)), sort: 'score', page: 0, bin: null, rankBy: 'share', region: 'All', entered: false,
+    showWalk: false, storyCity: null };
   var $ = function (id) { return document.getElementById(id); };
   var pbody = $('pbody'), panel = $('panel'), track = $('track'), letters = $('letters');
   var COPIES = 3, setWidth = 0;
@@ -87,12 +90,17 @@
   });
 
   var EMPTY = { type: 'FeatureCollection', features: [] };
-  var LOT_OP = ['interpolate', ['linear'], ['zoom'], 12, 0, 13, 0.46];
+  var LOT_OP = ['interpolate', ['linear'], ['zoom'], 12, 0, 13, 0.46], LINE_OP = ['interpolate', ['linear'], ['zoom'], 12, 0, 13, 0.6];
+  map.on('error', function (e) { if (e && e.error && !/Failed to fetch|NetworkError|AJAXError/.test(String(e.error.message))) { console.error('map:', e.error.message); } });
   map.on('load', function () {
-    ['cities', 'outline', 'lots', 'structures', 'core', 'heat', 'ai', 'cand'].forEach(function (s) {
+    ['cities', 'outline', 'lots', 'structures', 'core', 'heat', 'ai', 'cand', 'walk', 'stations', 'focus'].forEach(function (s) {
       var src = { type: 'geojson', data: EMPTY }; if (s === 'lots') { src.promoteId = 'id'; } map.addSource(s, src);
     });
     map.addLayer({ id: 'outline-fill', type: 'fill', source: 'outline', paint: { 'fill-color': '#f5f5f7', 'fill-opacity': 0.012 } });
+    // walk zones around rail stations: 400 m tinted (under the lots, so lots keep their colour), 800 m dashed
+    map.addLayer({ id: 'walk-fill', type: 'fill', source: 'walk', filter: ['==', ['get', 'r'], 400], layout: { visibility: 'none' },
+      paint: { 'fill-color': '#8fcbff', 'fill-opacity': 0.1 } });
+    map.addLayer({ id: 'outline-line', type: 'line', source: 'outline', paint: { 'line-color': '#f5f5f7', 'line-opacity': 0.22, 'line-width': 1, 'line-opacity-transition': { duration: 600 } } });
     map.addLayer({ id: 'heat', type: 'heatmap', source: 'heat', maxzoom: 14,
       paint: { 'heatmap-weight': ['interpolate', ['linear'], ['get', 'acres'], 0, 0, 3, 1], 'heatmap-intensity': ['interpolate', ['linear'], ['zoom'], 9, 0.6, 13, 1.4],
         'heatmap-radius': ['interpolate', ['linear'], ['zoom'], 9, 6, 13, 26],
@@ -104,10 +112,22 @@
     map.addLayer({ id: 'cand-line', type: 'line', source: 'cand', minzoom: 12, layout: { visibility: 'none' }, paint: { 'line-color': '#cfc3ff', 'line-width': 1.3, 'line-dasharray': [0.6, 1.6], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 12, 0, 13, 0.9] } });
     map.addLayer({ id: 'ai-line', type: 'line', source: 'ai', minzoom: 12, paint: { 'line-color': '#f3c4a2', 'line-width': 1.4, 'line-dasharray': [2, 1.5], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 12, 0, 13, 0.9] } });
     map.addLayer({ id: 'lots-fill', type: 'fill', source: 'lots', minzoom: 12, paint: { 'fill-color': '#e9a577', 'fill-opacity': LOT_OP, 'fill-opacity-transition': { duration: 350 } } });
-    map.addLayer({ id: 'lots-line', type: 'line', source: 'lots', minzoom: 12, paint: { 'line-color': '#f3c4a2', 'line-opacity': ['interpolate', ['linear'], ['zoom'], 12, 0, 13, 0.6], 'line-width': ['interpolate', ['linear'], ['zoom'], 12, 0.3, 17, 1.1] } });
+    map.addLayer({ id: 'lots-line', type: 'line', source: 'lots', minzoom: 12, paint: { 'line-color': '#f3c4a2', 'line-opacity': LINE_OP, 'line-width': ['interpolate', ['linear'], ['zoom'], 12, 0.3, 17, 1.1] } });
     map.addLayer({ id: 'lots-glow', type: 'line', source: 'lots', filter: ['==', ['get', 'id'], ''], paint: { 'line-color': '#ffffff', 'line-width': 9, 'line-blur': 7, 'line-opacity': 0.55 } });
     map.addLayer({ id: 'lots-hi', type: 'line', source: 'lots', paint: { 'line-color': '#ffffff', 'line-width': 2, 'line-opacity': ['case', ['boolean', ['feature-state', 'sel'], false], 1, ['boolean', ['feature-state', 'hover'], false], 0.6, 0] } });
+    map.addLayer({ id: 'walk-line', type: 'line', source: 'walk', layout: { visibility: 'none' },
+      paint: { 'line-color': '#8fcbff', 'line-width': 1.2, 'line-opacity': ['case', ['==', ['get', 'r'], 400], 0.75, 0.42], 'line-dasharray': [2, 2] } });
+    map.addLayer({ id: 'focus-line', type: 'line', source: 'focus', paint: { 'line-color': '#ffffff', 'line-width': 2, 'line-opacity': 0.9 } });
     map.addLayer({ id: 'core', type: 'circle', source: 'core', paint: { 'circle-radius': 6, 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-color': '#f5f5f7', 'circle-stroke-width': 1.5 } });
+    // rail stations: filled = metro, light rail, commuter rail, people mover (counted); hollow = streetcar (not counted)
+    map.addLayer({ id: 'station-dot', type: 'circle', source: 'stations', minzoom: 11,
+      paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 11, ['case', ['==', ['get', 'kind'], 'rapid'], 2.5, 1.5], 15, ['case', ['==', ['get', 'kind'], 'rapid'], 5.5, 3.5]],
+        'circle-color': ['case', ['==', ['get', 'kind'], 'rapid'], '#8fcbff', 'rgba(0,0,0,0)'],
+        'circle-stroke-color': ['case', ['==', ['get', 'kind'], 'rapid'], '#0f0f11', '#8fcbff'], 'circle-stroke-width': ['case', ['==', ['get', 'kind'], 'rapid'], 1.5, 1.2],
+        'circle-opacity': ['case', ['==', ['get', 'kind'], 'rapid'], 1, 0.9] } });
+    map.addLayer({ id: 'station-label', type: 'symbol', source: 'stations', minzoom: 14.3, filter: ['==', ['get', 'kind'], 'rapid'],
+      layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': 10.5, 'text-offset': [0, 1.1], 'text-anchor': 'top', 'text-optional': true, 'text-max-width': 9 },
+      paint: { 'text-color': '#cfe6ff', 'text-halo-color': '#0f0f11', 'text-halo-width': 1.3 } });
     map.addLayer({ id: 'city-halo', type: 'circle', source: 'cities', maxzoom: 10,
       paint: { 'circle-radius': ['interpolate', ['linear'], ['get', 'share'], 0, 6, 0.18, 24], 'circle-color': '#e9a577', 'circle-blur': 0.45,
         'circle-opacity': ['case', ['get', 'dim'], 0.04, 0.2] } });
@@ -122,7 +142,7 @@
       map.on('mousemove', id, function (e) { map.getCanvas().style.cursor = 'pointer'; var p = e.features[0].properties; tip(e.point, '<b>' + esc(p.name) + '</b> · ' + pct(p.share) + ' surface parking'); });
       map.on('mouseleave', id, function () { map.getCanvas().style.cursor = ''; tip(); });
     });
-    map.on('click', 'lots-fill', function (e) { openLot(e.features[0].properties.id, e.lngLat); });
+    map.on('click', 'lots-fill', function (e) { if (S.entered) { openLot(e.features[0].properties.id, e.lngLat); } });
     var hovered = null;
     map.on('mousemove', 'lots-fill', function (e) {
       map.getCanvas().style.cursor = 'pointer';
@@ -139,12 +159,21 @@
     map.on('mouseleave', 'cand-fill', function () { tip(); });
     map.on('mousemove', 'ai-fill', function (e) { var p = e.features[0].properties; tip(e.point, '<b>Found by the AI model</b><br>' + fmt(p.acres, 2) + ' acres · confirmed by a reviewer · not in OpenStreetMap'); });
     map.on('mouseleave', 'ai-fill', function () { tip(); });
-    map.on('mousemove', 'structures', function (e) { var p = e.features[0].properties; tip(e.point, '<b>' + esc(p.name || 'Parking structure') + '</b><br>' + (p.kind === 'rooftop' ? 'Rooftop' : 'Multi-storey') + ' · not counted as surface'); });
+    map.on('mousemove', 'station-dot', function (e) {
+      map.getCanvas().style.cursor = 'pointer';
+      var p = e.features[0].properties;
+      tip(e.point, '<b>' + esc(p.name) + '</b><br>' + esc(p.modes) + (p.kind === 'rapid' ? '' : ' · not counted in the walk-zone figures') +
+        '<br>' + fmt(p.acres, 1) + ' acres of surface parking within 400 m (' + pct(p.share, 0) + ' of the circle)');
+    });
+    map.on('mouseleave', 'station-dot', function () { map.getCanvas().style.cursor = ''; tip(); });
+    map.on('click', 'station-dot', function (e) { var p = e.features[0].properties; focusStation(e.features[0].geometry.coordinates, false); toast(p.name + ': ' + fmt(p.acres, 1) + ' acres of surface parking within 400 m'); });
+    map.on('mousemove', 'structures', function (e) { var p = e.features[0].properties; tip(e.point, '<b>' + esc(p.name || 'Parking structure') + '</b><br>' + (p.kind === 'rooftop' ? 'Rooftop' : 'Multi-story') + ' · not counted as surface'); });
     map.on('mouseleave', 'structures', function () { tip(); });
 
     S.mapReady = true;
     syncCities();
-    if (S.active && S.data[S.active]) { drawCity(S.data[S.active], true); } else if (S.entered) { overviewCamera(0); }
+    if (!S.entered) { map.setMaxBounds(null); }
+    if (S.active && S.data[S.active]) { drawCity(S.data[S.active], true); } else if (S.entered) { overviewCamera(0); } else if (SC.pending) { var pend = SC.pending; SC.pending = null; scene(pend); }
   });
 
   /* ---------------- tooltip / toast ---------------- */
@@ -184,48 +213,15 @@
   function setProgress(p) { var el = $('progress'); el.style.width = (p * 100) + '%'; if (p >= 1) { el.style.opacity = 0; } }
 
 
-  /* landing: a different data fact on every visit */
-  function showFact(j) {
-    var C = j.cities, n = C.length, B = function (t) { return '<b style="color:var(--ink)">' + esc(t) + '</b>'; };
-    var by = function (f) { return C.slice().sort(function (a, b) { return f(b) - f(a); }); };
-    var sum = function (f) { return C.reduce(function (a, c) { return a + f(c); }, 0); };
-    var rnd = C[Math.floor(Math.random() * n)];
-    var top = by(function (c) { return c.stats.share; })[0], low = by(function (c) { return -c.stats.share; })[0];
-    var dense = by(function (c) { return c.stats.lotsPerSqMi || 0; })[0];
-    var aiUp = by(function (c) { return (c.stats.shareWithAi || c.stats.share) - c.stats.share; })[0];
-    var big = by(function (c) { return c.stats.parkingAcres; })[0];
-    var allFour = sum(function (c) { return (c.stats.candidates && c.stats.candidates['4']) || 0; });
-    var aiLots = sum(function (c) { return c.stats.aiLots || 0; }), aiAcres = sum(function (c) { return c.stats.aiAcres || 0; });
-    var perJob = by(function (c) { return c.stats.jobs ? c.stats.parkingAcres / c.stats.jobs : 0; })[0];
-    var F = [
-      [top.stats.share * 100, 1, '%', 'of downtown ' + B(top.name) + ' is surface parking, the highest share we measured. The typical downtown is ' + pct(j.medianShare) + '.'],
-      [rnd.stats.share * 100, 1, '%', 'of downtown ' + B(rnd.name) + ' is surface parking, ranked ' + rnd.rank + ' of ' + n + ' downtowns.'],
-      [sum(function (c) { return c.stats.parkingAcres; }), 0, '', 'acres of mapped surface parking across the ' + n + ' downtown cores, about ' + fmt(sum(function (c) { return c.stats.parkingAcres; }) / 1.32) + ' football fields.'],
-      [j.medianShare * 100, 1, '%', 'of land in the typical U.S. downtown core is surface parking (median of ' + n + ' cities).'],
-      [rnd.stats.parkingAcres / 1.32, 0, '', 'football fields of surface parking in downtown ' + B(rnd.name) + ', across ' + fmt(rnd.stats.lots) + ' mapped lots.'],
-      [low.stats.share * 100, 1, '%', 'is the lowest share we measured, in downtown ' + B(low.name) + '.'],
-      [dense.stats.lotsPerSqMi, 0, '', 'surface lots per square mile in downtown ' + B(dense.name) + ', the densest pattern of lots in the study.'],
-      [big.stats.parkingAcres, 0, '', 'acres of surface parking in downtown ' + B(big.name) + ', the most of any city studied.'],
-      [perJob.stats.parkingAcres / perJob.stats.jobs * 1000, 1, '', 'acres of surface parking per 1,000 downtown jobs in ' + B(perJob.name) + ', the highest ratio in the study.'],
-      [allFour, 0, '', 'lots meet all four screening checks (size, distance to the core, transit, surrounding density). A screen, not a recommendation.'],
-      [aiLots, 0, '', 'lots missing from OpenStreetMap were found by our U-Net model and confirmed by a person, adding ' + fmt(aiAcres) + ' acres.'],
-      [((aiUp.stats.shareWithAi || 0) - aiUp.stats.share) * 100, 1, ' pts', 'added to downtown ' + B(aiUp.name) + '\'s parking share by lots the AI model found, the largest change of any city.']
-    ].filter(function (f) { return isFinite(f[0]) && f[0] > 0; });
-    var last = -1; try { last = +sessionStorage.getItem('dpf-fact'); if (isNaN(last)) { last = -1; } } catch (e) {}
-    var k = Math.floor(Math.random() * F.length); if (F.length > 1 && k === last) { k = (k + 1) % F.length; }
-    try { sessionStorage.setItem('dpf-fact', k); } catch (e) {}
-    var f = F[k]; $('finding-t').innerHTML = f[3]; $('finding').hidden = false; countUp($('finding-n'), f[0], f[1], f[2]);
-  }
-
   function loadIndex() {
     setProgress(0.15);
     return fetch('data/index.json').then(function (r) { if (!r.ok) { throw new Error(r.status); } setProgress(0.6); return r.json(); }).then(function (j) {
-      S.cities = j.cities; S.medianShare = j.medianShare;
+      S.cities = j.cities; S.medianShare = j.medianShare; S.osmFetched = j.osmFetched;
       j.cities.forEach(function (c) { S.byId[c.id] = c; });
       setProgress(1);
-      showFact(j);
       renderRail(); renderOverview(); syncCities(); renderCoverage();
       applyHash();
+      fireReady();
     }).catch(function () {
       setProgress(1);
       pbody.innerHTML = '<p class="caption">The city list could not be loaded.</p><button class="btn" onclick="location.reload()">Reload</button>';
@@ -258,7 +254,9 @@
   function syncCities() {
     if (!S.mapReady || !S.cities.length) { return; }
     map.getSource('cities').setData({ type: 'FeatureCollection', features: S.cities.map(function (c) {
-      return { type: 'Feature', geometry: { type: 'Point', coordinates: c.core }, properties: { id: c.id, name: c.name, share: c.stats.share, dim: !regionOk(c) } };
+      var pol = P.data && P.data.cities[c.id] ? P.data.cities[c.id].policy : null;
+      return { type: 'Feature', geometry: { type: 'Point', coordinates: c.core }, properties: { id: c.id, name: c.name, share: c.stats.share, dim: !regionOk(c),
+        policy: pol ? (pol.citywideRemoval ? 'citywide' : pol.downtownMinimums) : '' } };
     }) });
   }
 
@@ -289,31 +287,46 @@
         else if (k in DEFAULTS && !isNaN(parseFloat(v))) { S.f[k] = parseFloat(v); }
       });
     }
-    enter(true);
+    enter(true, true);
     selectCity(m[1]);
   }
 
-  /* ---------------- landing ---------------- */
-  var hero = $('hero');
-  requestAnimationFrame(function () { setTimeout(function () { hero.classList.add('in'); }, 60); });
-  setTimeout(function () { hero.classList.add('in'); }, 400);
-  function enter(instant) {
+  /* ---------------- story <-> map (the story itself lives in story.js) ---------------- */
+  var storyEl = $('story');
+  var HANDLERS = ['scrollZoom', 'boxZoom', 'dragPan', 'keyboard', 'doubleClickZoom', 'touchZoomRotate'];
+  function lockMap(lock) {
+    HANDLERS.forEach(function (h) { try { map[h][lock ? 'disable' : 'enable'](); } catch (e) {} });
+    if (!lock) { map.touchZoomRotate.disableRotation(); }
+    map.setMaxBounds(lock || narrow() ? null : LIMIT);
+  }
+  lockMap(true);
+  var readyFns = [], isReady = false;
+  function fireReady() { isReady = true; readyFns.splice(0).forEach(function (f) { f(); }); }
+  function onReady(f) { if (isReady) { f(); } else { readyFns.push(f); } }
+  function enter(instant, skipCity) {
     if (S.entered) { return; }
     S.entered = true;
-    if (instant) { hero.style.transition = 'none'; }
-    hero.classList.add('out'); document.body.classList.add('entered');
-    resize();
-    if (!S.active && S.mapReady) { if (instant) { overviewCamera(0); } else { setTimeout(function () { if (!S.active) { overviewCamera(900); } }, 450); } }
+    if (window.DPFStory) { window.DPFStory.pause(); }
+    if (instant) { storyEl.style.transition = 'none'; setTimeout(function () { storyEl.style.transition = ''; }, 50); }
+    storyEl.classList.add('out'); document.body.classList.add('entered');
+    if (/^#slide-/.test(location.hash)) { history.replaceState(null, '', location.pathname + location.search); }
+    if (window.DPFTrack) { window.DPFTrack('map/open'); }
+    var city = skipCity ? null : S.storyCity;
+    sceneReset(); lockMap(false); resize();
+    // continue where the story was: its city, or the national overview
+    if (city && !S.active) { selectCity(city); return; }
+    if (!S.active && S.mapReady) { if (instant) { overviewCamera(0); } else { setTimeout(function () { if (!S.active) { overviewCamera(900); } }, 300); } }
+    if (!S.active && S.cities.length) { renderOverview(); }
   }
-  function showIntro() {
-    S.entered = false; hero.style.transition = ''; hero.classList.remove('out'); hero.classList.add('in'); document.body.classList.remove('entered'); closeLot();
+  function showStory(i) {
+    S.entered = false; closeLot(); tip();
+    if (S.active) { S.active = null; markCard(null); writeHash(); }
+    if (S.mapReady) { clearCity(); }
+    lockMap(true);
+    storyEl.classList.remove('out'); document.body.classList.remove('entered');
+    if (window.DPFStory) { window.DPFStory.open(i); }
   }
-  $('enter').addEventListener('click', function () { enter(); });
-  $('intro').addEventListener('click', showIntro);
-  hero.addEventListener('wheel', function (e) { if (e.deltaY > 12) { enter(); } }, { passive: true });
-  var ty = null;
-  hero.addEventListener('touchstart', function (e) { ty = e.touches[0].clientY; }, { passive: true });
-  hero.addEventListener('touchmove', function (e) { if (ty !== null && ty - e.touches[0].clientY > 40) { ty = null; enter(); } }, { passive: true });
+  $('intro').addEventListener('click', function () { showStory(); });
 
   /* ---------------- city rail (endless) ---------------- */
   function renderRail() {
@@ -416,7 +429,7 @@
     var open = document.querySelector('.sheet.show');
     if (e.key === 'Escape') { if (open) { open.classList.remove('show'); } else if (popupOpen()) { closeLot(); } else if (S.active) { overview(); } return; }
     if (open) { return; }
-    if (!S.entered) { if (e.key === 'Enter' || e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); enter(); } return; }
+    if (!S.entered) { return; }
     if (e.key === 'ArrowRight') { step(1); } else if (e.key === 'ArrowLeft') { step(-1); }
     else if (e.key === '/') { e.preventDefault(); sIn.focus(); }
   });
@@ -440,7 +453,8 @@
     share: ['Share of downtown', function (c) { return c.stats.share; }, function (v) { return pct(v); }],
     acres: ['Parking acres', function (c) { return c.stats.parkingAcres; }, function (v) { return fmt(v); }],
     lots: ['Mapped lots', function (c) { return c.stats.lots; }, function (v) { return fmt(v); }],
-    cand: ['Lots passing all checks', function (c) { return c.stats.candidates['4']; }, function (v) { return fmt(v); }]
+    cand: ['Lots passing all checks', function (c) { return c.stats.candidates['4']; }, function (v) { return fmt(v); }],
+    rail: ['Parking near rail (acres within 400 m)', function (c) { var t = T.data && T.data.cities[c.id]; return t ? t.w5.parkingAcres : 0; }, function (v) { return fmt(v); }]
   };
   function median(a) { var s = a.slice().sort(function (x, y) { return x - y; }), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
   function renderOverview() {
@@ -457,27 +471,29 @@
       '<ul class="ranks">' + cs.map(function (c, i) {
         return '<li data-id="' + c.id + '"><span class="i">' + (i + 1) + '</span><span>' + esc(c.name) + '</span><span class="trk"><span class="fil" data-w="' + (get(c) / max * 100) + '"></span><span class="med" style="left:' + (med / max * 100) + '%"></span></span><span class="num">' + R[2](get(c)) + '</span></li>';
       }).join('') + '</ul>' +
-      '<p class="note">White tick: median of all cities (' + R[2](med) + '). Lower bound: only lots mapped in OpenStreetMap are counted. Manhattan uses the whole borough.</p>' +
+      '<p class="note">White tick: median of all cities (' + R[2](med) + '). Lower bound: only lots mapped in OpenStreetMap are counted. Manhattan uses the whole borough.' +
+      (S.rankBy === 'rail' ? ' Rail = metro, light rail, commuter rail and people movers in OpenStreetMap; ' + (T.data ? T.data.summary.citiesWithoutRail : '') + ' downtowns have none, so they show 0.' : '') + '</p>' +
       '<a class="btn full" href="data/summary.csv" download style="display:block;text-align:center;text-decoration:none;margin-top:12px">Download all cities (CSV)</a></div>';
     countUp($('ov-l'), totLots, 0); countUp($('ov-a'), totAcres, 0);
     requestAnimationFrame(function () { requestAnimationFrame(function () { each('.ranks .fil', function (f) { f.style.width = f.getAttribute('data-w') + '%'; }, pbody); }); });
     each('.ranks li', function (li) { li.addEventListener('click', function () { selectCity(li.getAttribute('data-id')); }); }, pbody);
-    $('rankby').addEventListener('change', function (e) { S.rankBy = e.target.value; renderOverview(); });
+    $('rankby').addEventListener('change', function (e) { S.rankBy = e.target.value; if (S.rankBy === 'rail' && !T.data) { loadTransit().then(renderOverview); } else { renderOverview(); } });
     each('#region button', function (b) { b.addEventListener('click', function () { S.region = b.getAttribute('data-r'); renderOverview(); syncCities(); dimRail(); }); }, pbody);
   }
   function overview() {
     S.active = null; markCard(null); closeLot(); writeHash();
-    if (S.mapReady) { ['outline', 'lots', 'core', 'heat', 'structures', 'ai', 'cand'].forEach(function (s) { map.getSource(s).setData(EMPTY); }); overviewCamera(FLY_MS); }
+    if (S.mapReady) { ['outline', 'lots', 'core', 'heat', 'structures', 'ai', 'cand', 'walk', 'stations', 'focus'].forEach(function (s) { map.getSource(s).setData(EMPTY); }); overviewCamera(FLY_MS); }
     if (S.cities.length) { renderOverview(); }
     setDrawer('half');
   }
-  $('home').addEventListener('click', function () { enter(); overview(); });
+  $('home').addEventListener('click', function () { enter(false, true); overview(); });
 
   /* ---------------- city view ---------------- */
   function selectCity(id) {
     if (!S.byId[id]) { return; }
-    enter();
+    enter(false, true);
     var first = S.active !== id;
+    if (first && window.DPFTrack) { window.DPFTrack('city/' + id); }
     S.active = id; S.page = 0; S.bin = null;
     markCard(id); closeLot();
     var c = S.byId[id];
@@ -515,6 +531,7 @@
     map.getSource('structures').setData(d.structGeo);
     map.getSource('ai').setData(d.aiGeo); map.getSource('cand').setData(d.candGeo);
     map.getSource('core').setData({ type: 'Feature', geometry: { type: 'Point', coordinates: d.core }, properties: {} });
+    drawTransit(d.id);
     if (jump) { var cam = map.cameraForBounds(d.bounds, { padding: padFor('city') }); if (cam) { map.jumpTo({ center: cam.center, zoom: Math.min(cam.zoom, 15.5) }); } }
     applyMode();
   }
@@ -626,8 +643,10 @@
       ((s.candLots || s.roughLots) ? '<div class="group" style="padding:12px 14px"><div class="h3" style="margin:0 0 4px;display:flex;align-items:center;justify-content:space-between;gap:10px"><span>Not yet exact <span class="tag term" data-tip="Dotted outlines: lots a reviewer confirmed as parking but whose outline was marked inaccurate, and any proposals of the final model that nobody has reviewed (92% of the model\'s proposals were real lots in the strictest review). They only widen the range and never enter the main figure.">approximate</span></span>' +
         '<button class="switch' + (S.showCand ? ' on' : '') + '" id="candsw" role="switch" aria-checked="' + !!S.showCand + '" aria-label="Show approximate lots"></button></div>' +
         '<div style="font-size:13px;color:var(--ink-2);line-height:1.5">' + (s.roughLots ? fmt(s.roughLots) + ' confirmed lot' + (s.roughLots > 1 ? 's' : '') + ' with an approximate outline (' + fmt(s.roughAcres, 1) + ' acres)' : '') + (s.roughLots && s.candLots ? ', ' : '') + (s.candLots ? fmt(s.candLots) + ' unreviewed AI proposal' + (s.candLots > 1 ? 's' : '') + ' (' + fmt(s.candAcres, 1) + ' acres)' : '') + '. ' + (pct(s.shareUpper) !== pct(s.shareWithAi || s.share) ? 'Estimated range for downtown: <b style="color:var(--ink)">' + pct(s.shareWithAi || s.share) + ' – ' + pct(s.shareUpper) + '</b>.' : 'Adds less than 0.1 percentage points to the share.') + ' Dotted outlines when shown.</div></div>' : '') +
+      transitHtml(d.id) + policyHtml(d.id) +
       (s.structures ? '<p class="note" style="margin:-6px 0 12px">' + fmt(s.structures) + ' parking structures (' + fmt(s.structuredAcres, 1) + ' acres of footprint) are shown in grey and not counted.</p>' : '') +
       '<p class="note">Lower bound: OSM-mapped lots only. Zoomed out, the glow shows where parking concentrates. The faintly lighter area is downtown; the ring marks the downtown core. Data fetched ' + d.osmFetched + '.</p>';
+    wireTransit(d);
     var sw = $('candsw'); if (sw) { sw.addEventListener('click', function () { S.showCand = !S.showCand; sw.classList.toggle('on', S.showCand); sw.setAttribute('aria-checked', S.showCand); var v = S.showCand && S.mode === 'footprint' ? 'visible' : 'none'; map.setLayoutProperty('cand-fill', 'visibility', v); map.setLayoutProperty('cand-line', 'visibility', v); }); }
     countUp($('bn'), s.share * 100, 1); countUp($('ba'), s.parkingAcres, 1); countUp($('bf'), s.parkingAcres / FIELD_ACRES, 0); countUp($('bl'), s.lots, 0);
     requestAnimationFrame(function () { requestAnimationFrame(function () { each('.bin .fil', function (f) { f.style.width = f.getAttribute('data-w') + '%'; }, pbody); }); });
@@ -803,6 +822,229 @@
   window.addEventListener('resize', function () { setDrawer(drawerState); });
   setDrawer('half');
 
+  /* ---------------- rail transit and parking rules (data/transit.json, data/planning.json) ---------------- */
+  var T = { data: null, p: null }, P = { data: null, p: null };
+  function loadJSON(url) { return fetch(url).then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); }); }
+  function loadTransit() {
+    if (!T.p) {
+      T.p = loadJSON('data/transit.json').then(function (j) {
+        T.data = j;
+        if (S.active && S.data[S.active]) {
+          drawTransit(S.active);
+          var r = $('transit-row'); if (r && S.mode === 'footprint') { r.outerHTML = transitHtml(S.active); wireTransit(S.data[S.active]); }
+        }
+        if (S.rankBy === 'rail' && !S.active && S.cities.length) { renderOverview(); }
+        return j;
+      }).catch(function () { T.p = null; return null; });
+    }
+    return T.p;
+  }
+  function loadPlanning() {
+    if (!P.p) {
+      P.p = loadJSON('data/planning.json').then(function (j) {
+        P.data = j; syncCities(); renderCorr();
+        var r = $('policy-row'); if (r && S.active) { r.outerHTML = policyHtml(S.active); }
+        return j;
+      }).catch(function () { P.p = null; return null; });
+    }
+    return P.p;
+  }
+  function circleRing(c, r) {
+    var pts = [], kx = 111320 * Math.cos(c[1] * Math.PI / 180);
+    for (var i = 0; i <= 64; i++) { var a = i / 64 * 2 * Math.PI; pts.push([c[0] + Math.cos(a) * r / kx, c[1] + Math.sin(a) * r / 111320]); }
+    return pts;
+  }
+  function transitGeo(id) {
+    var t = T.data && T.data.cities[id];
+    if (!t) { return null; }
+    if (!t._geo) {
+      var poly = function (r, m) { return { type: 'Feature', geometry: { type: 'Polygon', coordinates: [decodeRing(r)] }, properties: { r: m } }; };
+      t._geo = {
+        pts: { type: 'FeatureCollection', features: t.stations.map(function (s) {
+          return { type: 'Feature', geometry: { type: 'Point', coordinates: [s.lon, s.lat] },
+            properties: { name: s.name, kind: s.kind, modes: s.modes.join(' · '), acres: s.parkingAcres400, share: s.parkingShare400 } }; }) },
+        walk: { type: 'FeatureCollection', features: t.walk800.map(function (r) { return poly(r, 800); }).concat(t.walk400.map(function (r) { return poly(r, 400); })) }
+      };
+    }
+    return t._geo;
+  }
+  function drawTransit(id) {
+    if (!S.mapReady) { return; }
+    var g = transitGeo(id);
+    map.getSource('stations').setData(g ? g.pts : EMPTY);
+    map.getSource('walk').setData(g ? g.walk : EMPTY);
+    map.getSource('focus').setData(EMPTY);
+    if (!g) { loadTransit(); }
+  }
+  function walkVisible(on) { ['walk-fill', 'walk-line'].forEach(function (l) { map.setLayoutProperty(l, 'visibility', on ? 'visible' : 'none'); }); }
+  function focusStation(c, fly) {
+    map.getSource('focus').setData({ type: 'Feature', geometry: { type: 'LineString', coordinates: circleRing(c, 400) }, properties: {} });
+    if (fly) { map.flyTo({ center: c, zoom: Math.max(map.getZoom(), 15.2), duration: 1100, essential: true }); }
+  }
+  function transitHtml(id) {
+    var t = T.data && T.data.cities[id];
+    if (!t) { loadTransit(); return '<div id="transit-row"></div>'; }
+    var rapid = t.stations.filter(function (s) { return s.kind === 'rapid'; }), streetcar = t.stations.length - rapid.length;
+    var top = rapid.filter(function (s) { return s.inside; }).slice(0, 3);
+    var body = rapid.length
+      ? '<b style="color:var(--ink)">' + fmt(t.w5.parkingAcres, 1) + ' acres (' + pct(t.w5.shareOfDowntownParking, 0) + ')</b> of the surface parking here is within a 5-minute walk (400 m) of a rail station, ' +
+        pct(t.w10.shareOfDowntownParking, 0) + ' within 10 minutes (800 m). The switch shows the walk zones.'
+      : 'No metro, light-rail or commuter-rail station in or near this downtown' +
+        (streetcar ? '. Counting its streetcar stops (hollow dots), ' + pct(t.w5WithStreetcar.shareOfDowntownParking, 0) + ' of the parking is within 400 m of a stop.' : '.');
+    return '<div id="transit-row" class="group" style="padding:12px 14px">' +
+      '<div class="h3" style="margin:0 0 6px;display:flex;align-items:center;justify-content:space-between;gap:10px"><span>Near rail transit <span class="tag">Measurement</span></span>' +
+      (rapid.length ? '<button class="switch' + (S.showWalk ? ' on' : '') + '" id="walksw" role="switch" aria-checked="' + S.showWalk + '" aria-label="Show 5- and 10-minute walk zones"></button>' : '') + '</div>' +
+      '<div style="font-size:13px;color:var(--ink-2);line-height:1.5">' + body + '</div>' +
+      (top.length ? '<p class="h3" style="margin:12px 0 2px">Most parking within 400 m of a station</p><ul class="list" id="stlist" style="margin:0 0 4px">' + top.map(function (s) {
+        return '<li data-lon="' + s.lon + '" data-lat="' + s.lat + '"><div style="min-width:0"><div class="n">' + esc(s.name) + '</div><div class="d">' + esc(s.modes.join(' · ')) + ' · ' + s.lots400 + ' lots · ' +
+          pct(s.parkingShare400, 0) + ' of the circle</div></div><span class="s" style="color:#8fcbff">' + fmt(s.parkingAcres400, 1) + ' ac</span></li>';
+      }).join('') + '</ul>' : '') +
+      '<p class="note" style="margin-top:6px">' + (rapid.length ? 'Filled dots: metro, light rail, commuter rail or people mover (' + rapid.length + '). ' : '') +
+      (streetcar ? 'Hollow dots: streetcar stops, not counted. ' : '') + (t.excludedIntercity.length ? 'Amtrak-only stations are left out. ' : '') +
+      'Stations from OpenStreetMap; straight-line distance.</p></div>';
+  }
+  function wireTransit(d) {
+    var sw = $('walksw');
+    if (sw) { sw.addEventListener('click', function () { S.showWalk = !S.showWalk; sw.classList.toggle('on', S.showWalk); sw.setAttribute('aria-checked', S.showWalk); walkVisible(S.showWalk); }); }
+    each('#stlist li', function (li) {
+      li.addEventListener('click', function () {
+        if (!S.showWalk && sw) { sw.click(); }
+        focusStation([+li.getAttribute('data-lon'), +li.getAttribute('data-lat')], true);
+      });
+    }, pbody);
+  }
+  var POLICY = { removed: 'removed for downtown', 'removed near transit': 'removed near transit (downtown not listed on its own)', reduced: 'reduced, not removed', required: 'still required' };
+  function policyHtml(id) {
+    var c = P.data && P.data.cities[id];
+    if (!c) { loadPlanning(); return '<div id="policy-row"></div>'; }
+    var p = c.policy, mx = p.maximums.map(function (m) { return m.replace(' / business district', '').replace(' / special', ''); });
+    return '<div id="policy-row" class="group" style="padding:12px 14px"><div class="h3" style="margin:0 0 4px">Parking rules <span class="tag">Policy</span></div>' +
+      '<div style="font-size:13px;color:var(--ink-2);line-height:1.55">Minimum parking requirements: <b style="color:var(--ink)">' + POLICY[p.downtownMinimums] +
+      (p.downtownRemovalYear && p.downtownMinimums === 'removed' ? ' (' + p.downtownRemovalYear + ')' : '') + '</b>. Citywide: ' +
+      (p.citywideRemoval ? '<b style="color:var(--ink)">removed' + (p.citywideRemovalYear ? ' in ' + p.citywideRemovalYear : '') + '</b>' : 'not removed') + '.' +
+      (mx.length ? ' Parking maximums: ' + esc(mx.join(', ')) + '.' : '') + '</div>' +
+      '<p class="note" style="margin-top:6px">Source: Parking Reform Network reform map. Ending a requirement does not remove the lots already built.</p></div>';
+  }
+
+  var DRIVERS = { jobsPerAcre: 'Jobs per acre', railStationsPerSqMi: 'Rail stations per sq mi', transitStopsPerSqMi: 'Transit stops per sq mi', downtownSqMi: 'Downtown size (sq mi)', cityPopulation: 'City population' };
+  function signed(v) { return (v < 0 ? '\u2212' : '') + Math.abs(v).toFixed(2); }
+  function renderCorr() {
+    var t = $('corrtable'); if (!t || !P.data) { return; }
+    var c = P.data.correlations, ss = P.data.sensitivitySummary, ps = P.data.policySummary;
+    t.innerHTML = '<tr><th>Parking share vs.</th><th class="num">Spearman ρ</th><th class="num">95% interval</th><th class="num">Cities</th></tr>' +
+      Object.keys(DRIVERS).filter(function (k) { return c[k]; }).map(function (k) {
+        return '<tr><td>' + DRIVERS[k] + '</td><td class="num">' + signed(c[k].rho) + '</td><td class="num">' + signed(c[k].ci95[0]) + ' to ' + signed(c[k].ci95[1]) + '</td><td class="num">' + c[k].n + '</td></tr>';
+      }).join('');
+    $('plansum').innerHTML = 'Median share: ' + pct(ps.shareCitywide.median) + ' where minimums were removed citywide (' + ps.shareCitywide.n + ' cities), ' + pct(ps.shareOthers.median) + ' elsewhere (' + ps.shareOthers.n + '); permutation p = ' + ps.permutationP.toFixed(2) +
+      '. Rank agreement with the site\'s ranking: boundaries grown by one cell ' + ss.dilated.spearman.toFixed(2) + ', shrunk by one cell ' + ss.eroded.spearman.toFixed(2) + ', PRN boundaries ' + ss.prnBoundary.spearman.toFixed(2) + ' (' + ss.prnBoundary.n + ' cities).';
+  }
+
+  /* ---------------- story scenes: story.js asks for a view, the map draws it ---------------- */
+  var SC = { token: 0, city: null, drawn: null, pending: null };
+  function easeInOut(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function storyPad() {
+    var w = window.innerWidth, h = window.innerHeight;
+    if (w <= 760) { return { top: 60, bottom: Math.round(h * 0.52), left: 16, right: 16 }; }
+    if (h <= 520 && w > h) { return { top: 24, bottom: 24, left: Math.round(w * 0.52), right: 24 }; }
+    return { top: 72, bottom: 72, left: Math.min(Math.round(w * 0.45), 700), right: 96 };
+  }
+  function around(c, r) { var dx = r / (111320 * Math.cos(c[1] * Math.PI / 180)), dy = r / 111320; return [[c[0] - dx, c[1] - dy], [c[0] + dx, c[1] + dy]]; }
+  function moveCam(b, dur, fly, maxZoom, pad) {
+    var cam = map.cameraForBounds(b, { padding: pad || storyPad() }); if (!cam) { return; }
+    var o = { center: cam.center, zoom: Math.min(cam.zoom, maxZoom || 15.6), essential: true };
+    if (!dur) { map.jumpTo(o); return; }
+    o.duration = dur; o.easing = easeInOut;
+    if (fly) { o.curve = 1.42; map.flyTo(o); } else { map.easeTo(o); }
+  }
+  function vis(ids, on) { ids.forEach(function (l) { map.setLayoutProperty(l, 'visibility', on ? 'visible' : 'none'); }); }
+  function clearCity() { ['outline', 'lots', 'core', 'heat', 'structures', 'ai', 'cand', 'walk', 'stations', 'focus'].forEach(function (s) { map.getSource(s).setData(EMPTY); }); SC.drawn = null; }
+  function setDots(mode) {
+    var pol = mode === 'policy';
+    map.setPaintProperty('city-dot', 'circle-color', pol ? ['match', ['get', 'policy'], 'citywide', '#ffc98a', 'removed', '#8fcbff', 'rgba(0,0,0,0)'] : '#e9a577');
+    map.setPaintProperty('city-dot', 'circle-stroke-color', pol ? ['match', ['get', 'policy'], 'citywide', '#ffc98a', 'removed', '#0f0f11', 'removed near transit', '#8fcbff', '#9ba7b6'] : '#f5f5f7');
+    map.setPaintProperty('city-dot', 'circle-radius', pol ? ['match', ['get', 'policy'], 'citywide', 6, 4.5] : 3.5);
+    map.setPaintProperty('city-dot', 'circle-stroke-width', pol ? 1.5 : 1);
+    map.setPaintProperty('city-halo', 'circle-opacity', pol ? 0 : ['case', ['get', 'dim'], 0.04, 0.2]);
+  }
+  function scene(sc) {
+    if (!S.mapReady || !S.cities.length) { SC.pending = sc; return; }
+    var tok = ++SC.token, dur = sc.instant ? 0 : (sc.dur || 1700);
+    // with one world copy MapLibre will not show the Pacific west of 180°, which stops the national view
+    // from moving right of the story text; the map application turns copies off again (sceneReset)
+    if (!map.getRenderWorldCopies()) { map.setRenderWorldCopies(true); }
+    S.storyCity = sc.view === 'city' ? sc.id : null;
+    closeLot(); tip();
+    setDots(sc.dots || 'share');
+    if (sc.view !== 'city') {
+      if (SC.city) { clearCity(); SC.city = null; }
+      moveCam(CONUS, dur, false, 6, sc.pad);
+      return;
+    }
+    var c = S.byId[sc.id]; if (!c) { return; }
+    var same = SC.city === sc.id;
+    if (!same) { clearCity(); }
+    SC.city = sc.id;
+    moveCam(sc.at ? around(sc.at, sc.radius || 650) : c.bounds, dur, !same, sc.maxZoom, sc.pad);
+    Promise.all([loadCity(sc.id), loadTransit()]).then(function (r) {
+      if (tok !== SC.token) { return; }
+      var go = function () { if (tok === SC.token) { drawScene(r[0], sc); } };
+      if (same || !dur) { go(); } else { whenStill(go); }
+    }).catch(function () {});
+  }
+  function drawScene(d, sc) {
+    var sh = sc.show || {};
+    if (SC.drawn !== d.id) {
+      map.getSource('outline').setData(d.outlineGeo);
+      map.getSource('lots').setData(d.geo);
+      map.getSource('heat').setData(d.heat);
+      map.getSource('ai').setData(d.aiGeo);
+      map.getSource('structures').setData(EMPTY); map.getSource('cand').setData(EMPTY);
+      map.getSource('core').setData({ type: 'Feature', geometry: { type: 'Point', coordinates: d.core }, properties: {} });
+      var g = transitGeo(d.id);
+      map.getSource('stations').setData(g ? g.pts : EMPTY); map.getSource('walk').setData(g ? g.walk : EMPTY);
+      SC.drawn = d.id;
+    }
+    map.getSource('focus').setData(sc.at && sh.ring ? { type: 'Feature', geometry: { type: 'LineString', coordinates: circleRing(sc.at, 400) }, properties: {} } : EMPTY);
+    map.setPaintProperty('outline-line', 'line-opacity', sh.outline === 'strong' ? 0.9 : (sh.outline ? 0.35 : 0));
+    map.setPaintProperty('outline-line', 'line-width', sh.outline === 'strong' ? 2 : 1);
+    vis(['core'], !!sh.core); vis(['heat'], !!sh.heat); vis(['ai-fill', 'ai-line'], !!sh.ai);
+    // the AI slide makes the model's lots stand out against the mapped ones
+    map.setPaintProperty('ai-fill', 'fill-opacity', ['interpolate', ['linear'], ['zoom'], 12, 0, 13, sh.lots === 'dim' ? 0.62 : 0.22]);
+    map.setPaintProperty('ai-line', 'line-width', sh.lots === 'dim' ? 1.8 : 1.4);
+    vis(['structures', 'cand-fill', 'cand-line'], false);
+    vis(['walk-fill', 'walk-line'], !!sh.walk); vis(['station-dot', 'station-label'], !!sh.stations);
+    if (!sh.lots) {
+      map.setPaintProperty('lots-fill', 'fill-opacity', 0); map.setPaintProperty('lots-line', 'line-opacity', 0);
+      return;
+    }
+    if (sh.lots === 'dim') {
+      map.setPaintProperty('lots-fill', 'fill-color', '#e9a577'); map.setPaintProperty('lots-line', 'line-color', '#f3c4a2');
+      map.setPaintProperty('lots-fill', 'fill-opacity', ['interpolate', ['linear'], ['zoom'], 12, 0, 13, 0.1]);
+      map.setPaintProperty('lots-line', 'line-opacity', ['interpolate', ['linear'], ['zoom'], 12, 0, 13, 0.16]);
+      return;
+    }
+    var cand = sh.lots === 'cand', on = cand ? ['in', ['get', 'id'], ['literal', d.lots.filter(function (l) { return l.score === 4; }).map(function (l) { return l.id; })]] : null;
+    map.setPaintProperty('lots-fill', 'fill-color', cand ? ['case', on, '#a9d4e6', '#3a3a3f'] : '#e9a577');
+    map.setPaintProperty('lots-line', 'line-color', cand ? ['case', on, '#d6eef7', '#4a4a4f'] : '#f3c4a2');
+    map.setPaintProperty('lots-fill', 'fill-opacity', cand ? ['case', on, 0.85, 0.3] : LOT_OP);
+    map.setPaintProperty('lots-line', 'line-opacity', LINE_OP);
+  }
+  // back to the map application's own layer settings
+  function sceneReset() {
+    SC.token++; SC.city = null; SC.drawn = null; S.storyCity = null;
+    if (!S.mapReady) { return; }
+    setDots('share');
+    map.setPaintProperty('outline-line', 'line-opacity', 0.22); map.setPaintProperty('outline-line', 'line-width', 1);
+    vis(['core', 'heat', 'structures', 'ai-fill', 'ai-line', 'station-dot', 'station-label'], true);
+    vis(['cand-fill', 'cand-line'], !!S.showCand);
+    map.setPaintProperty('ai-fill', 'fill-opacity', ['interpolate', ['linear'], ['zoom'], 12, 0, 13, 0.22]); map.setPaintProperty('ai-line', 'line-width', 1.4);
+    walkVisible(S.showWalk);
+    map.setPaintProperty('lots-line', 'line-opacity', LINE_OP);
+    map.getSource('focus').setData(EMPTY);
+    // single world copy again once the map application's own camera move has finished (no jump)
+    map.once('moveend', function () { if (S.entered) { map.setRenderWorldCopies(false); } });
+  }
+
   /* ---------------- sheets ---------------- */
   function renderCoverage() {
     var cs = S.cities.slice().sort(function (a, b) { return a.stats.lotsPerSqMi - b.stats.lotsPerSqMi; });
@@ -812,5 +1054,12 @@
   each('[data-sheet]', function (b) { b.addEventListener('click', function () { $('sheet-' + b.getAttribute('data-sheet')).classList.add('show'); }); });
   each('.sheet', function (s) { s.addEventListener('click', function (e) { if (e.target === s || e.target.hasAttribute('data-close')) { s.classList.remove('show'); tip(); } }); });
 
+  // the story (story.js) uses these
+  window.DPF = {
+    map: map, S: S, fmt: fmt, pct: pct, esc: esc, toast: toast, narrow: narrow, onReady: onReady,
+    loadCity: loadCity, loadTransit: loadTransit, loadPlanning: loadPlanning, loadBench: loadBench,
+    scene: scene, enter: enter, showStory: showStory, selectCity: selectCity, resize: resize,
+    openSheet: function (k) { var el = $('sheet-' + k); if (el) { el.classList.add('show'); } }
+  };
   loadIndex();
 })();

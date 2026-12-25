@@ -1,434 +1,758 @@
 {
  "albany-ny": {
   "name": "Albany, NY",
-  "percentage": "29%"
+  "percentage": "29%",
+  "population": "99,233",
+  "urbanizedAreaPopulation": "593,142",
+  "cityType": "core"
  },
  "albuquerque-nm": {
   "name": "Albuquerque, NM",
-  "percentage": "33%"
+  "percentage": "33%",
+  "population": "564,559",
+  "urbanizedAreaPopulation": "769,837",
+  "cityType": "core"
  },
  "allentown-pa": {
   "name": "Allentown, PA",
-  "percentage": "27%"
+  "percentage": "27%",
+  "population": "125,858",
+  "urbanizedAreaPopulation": "621,703",
+  "cityType": "core"
  },
  "anaheim-ca": {
   "name": "Anaheim, CA",
-  "percentage": "33%"
+  "percentage": "33%",
+  "population": "346,824",
+  "urbanizedAreaPopulation": "12,237,376",
+  "cityType": "principal"
  },
  "anchorage-ak": {
   "name": "Anchorage, AK",
-  "percentage": "34%"
+  "percentage": "34%",
+  "population": "291,247",
+  "urbanizedAreaPopulation": "249,252",
+  "cityType": "core"
  },
  "arcata-ca": {
   "name": "Arcata, CA",
-  "percentage": "26%"
+  "percentage": "26%",
+  "population": "18,857",
+  "urbanizedAreaPopulation": "19,714",
+  "cityType": "suburb"
  },
  "arlington-tx": {
   "name": "Arlington, TX",
-  "percentage": "39%"
+  "percentage": "39%",
+  "population": "394,218",
+  "urbanizedAreaPopulation": "5,732,354",
+  "cityType": "suburb"
  },
  "atlanta-ga": {
   "name": "Atlanta, GA",
-  "percentage": "26%"
+  "percentage": "26%",
+  "population": "498,715",
+  "urbanizedAreaPopulation": "5,100,112",
+  "cityType": "core"
  },
  "aurora-co": {
   "name": "Aurora, CO",
-  "percentage": "28%"
+  "percentage": "28%",
+  "population": "386,261",
+  "urbanizedAreaPopulation": "2,686,147",
+  "cityType": "suburb"
  },
  "austin-tx": {
   "name": "Austin, TX",
-  "percentage": "15%"
+  "percentage": "15%",
+  "population": "959,549",
+  "urbanizedAreaPopulation": "1,809,888",
+  "cityType": "core"
  },
  "bakersfield-ca": {
   "name": "Bakersfield, CA",
-  "percentage": "26%"
+  "percentage": "26%",
+  "population": "403,455",
+  "urbanizedAreaPopulation": "570,235",
+  "cityType": "core"
  },
  "baltimore-md": {
   "name": "Baltimore, MD",
-  "percentage": "15%"
+  "percentage": "15%",
+  "population": "585,708",
+  "urbanizedAreaPopulation": "2,212,038",
+  "cityType": "core"
  },
  "baton-rouge-la": {
   "name": "Baton Rouge, LA",
-  "percentage": "33%"
+  "percentage": "33%",
+  "population": "226,916",
+  "urbanizedAreaPopulation": "631,326",
+  "cityType": "core"
  },
  "birmingham-al": {
   "name": "Birmingham, AL",
-  "percentage": "30%"
+  "percentage": "30%",
+  "population": "200,733",
+  "urbanizedAreaPopulation": "774,956",
+  "cityType": "core"
  },
  "boston-ma": {
   "name": "Boston, MA",
-  "percentage": "6%"
+  "percentage": "6%",
+  "population": "676,216",
+  "urbanizedAreaPopulation": "4,382,009",
+  "cityType": "core"
  },
  "buffalo-ny": {
   "name": "Buffalo, NY",
-  "percentage": "30%"
+  "percentage": "30%",
+  "population": "278,349",
+  "urbanizedAreaPopulation": "948,864",
+  "cityType": "core"
  },
  "charleston-sc": {
   "name": "Charleston, SC",
-  "percentage": "23%"
+  "percentage": "23%",
+  "population": "150,288",
+  "urbanizedAreaPopulation": "684,773",
+  "cityType": "core"
  },
  "charlotte-nc": {
   "name": "Charlotte, NC",
-  "percentage": "26%"
+  "percentage": "26%",
+  "population": "874,541",
+  "urbanizedAreaPopulation": "1,379,873",
+  "cityType": "core"
  },
  "chicago-il": {
   "name": "Chicago, IL",
-  "percentage": "7%"
+  "percentage": "7%",
+  "population": "2,747,231",
+  "urbanizedAreaPopulation": "8,671,746",
+  "cityType": "core"
  },
  "cincinnati-oh": {
   "name": "Cincinnati, OH",
-  "percentage": "21%"
+  "percentage": "21%",
+  "population": "309,317",
+  "urbanizedAreaPopulation": "1,686,744",
+  "cityType": "core"
  },
  "cleveland-oh": {
   "name": "Cleveland, OH",
-  "percentage": "25%"
+  "percentage": "25%",
+  "population": "373,091",
+  "urbanizedAreaPopulation": "1,712,178",
+  "cityType": "core"
  },
  "colorado-springs-co": {
   "name": "Colorado Springs, CO",
-  "percentage": "21%"
+  "percentage": "21%",
+  "population": "478,961",
+  "urbanizedAreaPopulation": "632,494",
+  "cityType": "core"
  },
  "columbia-sc": {
   "name": "Columbia, SC",
-  "percentage": "37%"
+  "percentage": "37%",
+  "population": "136,803",
+  "urbanizedAreaPopulation": "590,407",
+  "cityType": "core"
  },
  "columbus-oh": {
   "name": "Columbus, OH",
-  "percentage": "27%"
+  "percentage": "27%",
+  "population": "905,672",
+  "urbanizedAreaPopulation": "1,567,254",
+  "cityType": "core"
  },
  "corpus-christi-tx": {
   "name": "Corpus Christi, TX",
-  "percentage": "33%"
+  "percentage": "33%",
+  "population": "317,863",
+  "urbanizedAreaPopulation": "339,066",
+  "cityType": "core"
  },
  "dallas-tx": {
   "name": "Dallas, TX",
-  "percentage": "27%"
+  "percentage": "27%",
+  "population": "1,304,442",
+  "urbanizedAreaPopulation": "5,732,354",
+  "cityType": "core"
  },
  "dayton-oh": {
   "name": "Dayton, OH",
-  "percentage": "29%"
+  "percentage": "29%",
+  "population": "137,624",
+  "urbanizedAreaPopulation": "674,046",
+  "cityType": "core"
  },
  "denver-co": {
   "name": "Denver, CO",
-  "percentage": "17%"
+  "percentage": "17%",
+  "population": "715,522",
+  "urbanizedAreaPopulation": "2,686,147",
+  "cityType": "core"
  },
  "des-moines-ia": {
   "name": "Des Moines, IA",
-  "percentage": "26%"
+  "percentage": "26%",
+  "population": "214,125",
+  "urbanizedAreaPopulation": "542,486",
+  "cityType": "core"
  },
  "detroit-mi": {
   "name": "Detroit, MI",
-  "percentage": "31%"
+  "percentage": "31%",
+  "population": "639,614",
+  "urbanizedAreaPopulation": "3,776,890",
+  "cityType": "core"
  },
  "east-palo-alto-ca": {
   "name": "East Palo Alto, CA",
-  "percentage": "15%"
+  "percentage": "15%",
+  "population": "30,034",
+  "urbanizedAreaPopulation": "3,515,933",
+  "cityType": "suburb"
  },
  "el-paso-tx": {
   "name": "El Paso, TX",
-  "percentage": "23%"
+  "percentage": "23%",
+  "population": "678,815",
+  "urbanizedAreaPopulation": "854,584",
+  "cityType": "core"
  },
  "fayetteville-ar": {
   "name": "Fayetteville, AR",
-  "percentage": "29%"
+  "percentage": "29%",
+  "population": "94,308",
+  "urbanizedAreaPopulation": "373,687",
+  "cityType": "core"
  },
  "fort-myers-fl": {
   "name": "Fort Myers, FL",
-  "percentage": "30%"
+  "percentage": "30%",
+  "population": "86,401",
+  "urbanizedAreaPopulation": "599,242",
+  "cityType": "core"
  },
  "fort-worth-tx": {
   "name": "Fort Worth, TX",
-  "percentage": "29%"
+  "percentage": "29%",
+  "population": "918,377",
+  "urbanizedAreaPopulation": "5,732,354",
+  "cityType": "principal"
  },
  "fresno-ca": {
   "name": "Fresno, CA",
-  "percentage": "34%"
+  "percentage": "34%",
+  "population": "542,107",
+  "urbanizedAreaPopulation": "717,589",
+  "cityType": "core"
  },
  "grand-rapids-mi": {
   "name": "Grand Rapids, MI",
-  "percentage": "28%"
+  "percentage": "28%",
+  "population": "198,917",
+  "urbanizedAreaPopulation": "605,666",
+  "cityType": "core"
  },
  "greensboro-nc": {
   "name": "Greensboro, NC",
-  "percentage": "31%"
+  "percentage": "31%",
+  "population": "299,035",
+  "urbanizedAreaPopulation": "338,928",
+  "cityType": "core"
  },
  "harrisburg-pa": {
   "name": "Harrisburg, PA",
-  "percentage": "30%"
+  "percentage": "30%",
+  "population": "50,088",
+  "urbanizedAreaPopulation": "490,859",
+  "cityType": "core"
  },
  "hartford-ct": {
   "name": "Hartford, CT",
-  "percentage": "26%"
+  "percentage": "26%",
+  "population": "121,054",
+  "urbanizedAreaPopulation": "977,158",
+  "cityType": "core"
  },
  "henderson-nv": {
   "name": "Henderson, NV",
-  "percentage": "28%"
+  "percentage": "28%",
+  "population": "317,610",
+  "urbanizedAreaPopulation": "2,196,623",
+  "cityType": "suburb"
  },
  "honolulu-hi": {
   "name": "Honolulu, HI",
-  "percentage": "18%"
+  "percentage": "18%",
+  "population": "350,964",
+  "urbanizedAreaPopulation": "853,252",
+  "cityType": "core"
  },
  "houston-tx": {
   "name": "Houston, TX",
-  "percentage": "25%"
+  "percentage": "25%",
+  "population": "2,302,792",
+  "urbanizedAreaPopulation": "5,853,575",
+  "cityType": "core"
  },
  "indianapolis-in": {
   "name": "Indianapolis, IN",
-  "percentage": "27%"
+  "percentage": "27%",
+  "population": "887,752",
+  "urbanizedAreaPopulation": "1,699,881",
+  "cityType": "core"
  },
  "jacksonville-fl": {
   "name": "Jacksonville, FL",
-  "percentage": "26%"
+  "percentage": "26%",
+  "population": "949,611",
+  "urbanizedAreaPopulation": "1,247,374",
+  "cityType": "core"
  },
  "jersey-city-nj": {
   "name": "Jersey City, NJ",
-  "percentage": "25%"
+  "percentage": "25%",
+  "population": "292,449",
+  "urbanizedAreaPopulation": "19,426,449",
+  "cityType": "principal"
  },
  "kansas-city-mo": {
   "name": "Kansas City, MO",
-  "percentage": "29%"
+  "percentage": "29%",
+  "population": "507,969",
+  "urbanizedAreaPopulation": "1,674,218",
+  "cityType": "core"
  },
  "knoxville-tn": {
   "name": "Knoxville, TN",
-  "percentage": "27%"
+  "percentage": "27%",
+  "population": "190,728",
+  "urbanizedAreaPopulation": "597,257",
+  "cityType": "core"
  },
  "las-vegas-nv": {
   "name": "Las Vegas, NV",
-  "percentage": "33%"
+  "percentage": "33%",
+  "population": "641,825",
+  "urbanizedAreaPopulation": "2,196,623",
+  "cityType": "core"
  },
  "lexington-ky": {
   "name": "Lexington, KY",
-  "percentage": "38%"
+  "percentage": "38%",
+  "population": "322,570",
+  "urbanizedAreaPopulation": "315,631",
+  "cityType": "core"
  },
  "lincoln-ne": {
   "name": "Lincoln, NE",
-  "percentage": "27%"
+  "percentage": "27%",
+  "population": "291,082",
+  "urbanizedAreaPopulation": "291,217",
+  "cityType": "core"
  },
  "little-rock-ar": {
   "name": "Little Rock, AR",
-  "percentage": "34%"
+  "percentage": "34%",
+  "population": "202,562",
+  "urbanizedAreaPopulation": "461,864",
+  "cityType": "core"
  },
  "long-beach-ca": {
   "name": "Long Beach, CA",
-  "percentage": "18%"
+  "percentage": "18%",
+  "population": "466,302",
+  "urbanizedAreaPopulation": "12,237,376",
+  "cityType": "principal"
  },
  "los-angeles-ca": {
   "name": "Los Angeles, CA",
-  "percentage": "23%"
+  "percentage": "23%",
+  "population": "3,893,986",
+  "urbanizedAreaPopulation": "12,237,376",
+  "cityType": "core"
  },
  "louisville-ky": {
   "name": "Louisville, KY",
-  "percentage": "30%"
+  "percentage": "30%",
+  "population": "632,689",
+  "urbanizedAreaPopulation": "974,397",
+  "cityType": "core"
  },
  "madison-wi": {
   "name": "Madison, WI",
-  "percentage": "16%"
+  "percentage": "16%",
+  "population": "269,769",
+  "urbanizedAreaPopulation": "450,305",
+  "cityType": "core"
  },
  "mcallen-tx": {
   "name": "McAllen, TX",
-  "percentage": "28%"
+  "percentage": "28%",
+  "population": "142,195",
+  "urbanizedAreaPopulation": "779,553",
+  "cityType": "core"
  },
  "melbourne-fl": {
   "name": "Melbourne, FL",
-  "percentage": "35%"
+  "percentage": "35%",
+  "population": "84,703",
+  "urbanizedAreaPopulation": "510,675",
+  "cityType": "core"
  },
  "memphis-tn": {
   "name": "Memphis, TN",
-  "percentage": "27%"
+  "percentage": "27%",
+  "population": "633,104",
+  "urbanizedAreaPopulation": "1,056,190",
+  "cityType": "core"
  },
  "menlo-park-ca": {
   "name": "Menlo Park, CA",
-  "percentage": "28%"
+  "percentage": "28%",
+  "population": "33,780",
+  "urbanizedAreaPopulation": "3,515,933",
+  "cityType": "suburb"
  },
  "mesa-az": {
   "name": "Mesa, AZ",
-  "percentage": "32%"
+  "percentage": "32%",
+  "population": "504,500",
+  "urbanizedAreaPopulation": "3,976,313",
+  "cityType": "suburb"
  },
  "miami-fl": {
   "name": "Miami, FL",
-  "percentage": "18%"
+  "percentage": "18%",
+  "population": "442,265",
+  "urbanizedAreaPopulation": "6,077,522",
+  "cityType": "core"
  },
  "milwaukee-wi": {
   "name": "Milwaukee, WI",
-  "percentage": "20%"
+  "percentage": "20%",
+  "population": "577,222",
+  "urbanizedAreaPopulation": "1,306,795",
+  "cityType": "core"
  },
  "minneapolis-mn": {
   "name": "Minneapolis, MN",
-  "percentage": "19%"
+  "percentage": "19%",
+  "population": "428,403",
+  "urbanizedAreaPopulation": "2,914,866",
+  "cityType": "core"
  },
  "nashville-tn": {
   "name": "Nashville, TN",
-  "percentage": "24%"
+  "percentage": "24%",
+  "population": "689,504",
+  "urbanizedAreaPopulation": "1,158,642",
+  "cityType": "core"
  },
  "new-haven-ct": {
   "name": "New Haven, CT",
-  "percentage": "34%"
+  "percentage": "34%",
+  "population": "134,023",
+  "urbanizedAreaPopulation": "561,456",
+  "cityType": "principal"
  },
  "new-orleans-la": {
   "name": "New Orleans, LA",
-  "percentage": "21%"
+  "percentage": "21%",
+  "population": "383,997",
+  "urbanizedAreaPopulation": "963,212",
+  "cityType": "core"
  },
  "new-york-ny": {
   "name": "New York, NY",
-  "percentage": "0.4%"
+  "percentage": "0.4%",
+  "population": "8,804,190",
+  "urbanizedAreaPopulation": "19,426,449",
+  "cityType": "core"
  },
  "newark-nj": {
   "name": "Newark, NJ",
-  "percentage": "28%"
+  "percentage": "28%",
+  "population": "311,549",
+  "urbanizedAreaPopulation": "19,426,449",
+  "cityType": "principal"
  },
  "norfolk-va": {
   "name": "Norfolk, VA",
-  "percentage": "24%"
+  "percentage": "24%",
+  "population": "238,005",
+  "urbanizedAreaPopulation": "1,451,578",
+  "cityType": "core"
  },
  "oakland-ca": {
   "name": "Oakland, CA",
-  "percentage": "14%"
+  "percentage": "14%",
+  "population": "439,349",
+  "urbanizedAreaPopulation": "3,515,933",
+  "cityType": "core"
  },
  "oklahoma-city-ok": {
   "name": "Oklahoma City, OK",
-  "percentage": "25%"
+  "percentage": "25%",
+  "population": "681,054",
+  "urbanizedAreaPopulation": "982,276",
+  "cityType": "core"
  },
  "omaha-ne": {
   "name": "Omaha, NE",
-  "percentage": "23%"
+  "percentage": "23%",
+  "population": "486,051",
+  "urbanizedAreaPopulation": "819,508",
+  "cityType": "core"
  },
  "orlando-fl": {
   "name": "Orlando, FL",
-  "percentage": "33%"
+  "percentage": "33%",
+  "population": "307,573",
+  "urbanizedAreaPopulation": "1,853,896",
+  "cityType": "core"
  },
  "philadelphia-pa": {
   "name": "Philadelphia, PA",
-  "percentage": "14%"
+  "percentage": "14%",
+  "population": "1,603,797",
+  "urbanizedAreaPopulation": "5,696,125",
+  "cityType": "core"
  },
  "phoenix-az": {
   "name": "Phoenix, AZ",
-  "percentage": "22%"
+  "percentage": "22%",
+  "population": "1,607,739",
+  "urbanizedAreaPopulation": "3,976,313",
+  "cityType": "core"
  },
  "pittsburgh-pa": {
   "name": "Pittsburgh, PA",
-  "percentage": "16%"
+  "percentage": "16%",
+  "population": "302,971",
+  "urbanizedAreaPopulation": "1,745,039",
+  "cityType": "core"
  },
  "portland-or": {
   "name": "Portland, OR",
-  "percentage": "11%"
+  "percentage": "11%",
+  "population": "652,089",
+  "urbanizedAreaPopulation": "2,104,238",
+  "cityType": "core"
  },
  "providence-ri": {
   "name": "Providence, RI",
-  "percentage": "27%"
+  "percentage": "27%",
+  "population": "190,934",
+  "urbanizedAreaPopulation": "1,285,806",
+  "cityType": "principal"
  },
  "raleigh-nc": {
   "name": "Raleigh, NC",
-  "percentage": "25%"
+  "percentage": "25%",
+  "population": "467,665",
+  "urbanizedAreaPopulation": "1,106,646",
+  "cityType": "core"
  },
  "richmond-va": {
   "name": "Richmond, VA",
-  "percentage": "25%"
+  "percentage": "25%",
+  "population": "226,610",
+  "urbanizedAreaPopulation": "1,059,150",
+  "cityType": "core"
  },
  "riverside-ca": {
   "name": "Riverside, CA",
-  "percentage": "34%"
+  "percentage": "34%",
+  "population": "317,610",
+  "urbanizedAreaPopulation": "2,276,703",
+  "cityType": "principal"
  },
  "rochester-ny": {
   "name": "Rochester, NY",
-  "percentage": "28%"
+  "percentage": "28%",
+  "population": "211,328",
+  "urbanizedAreaPopulation": "704,327",
+  "cityType": "core"
  },
  "sacramento-ca": {
   "name": "Sacramento, CA",
-  "percentage": "16%"
+  "percentage": "16%",
+  "population": "522,754",
+  "urbanizedAreaPopulation": "1,946,618",
+  "cityType": "core"
  },
  "saint-paul-mn": {
   "name": "Saint Paul, MN",
-  "percentage": "18%"
+  "percentage": "18%",
+  "population": "311,527",
+  "urbanizedAreaPopulation": "2,914,866",
+  "cityType": "core"
  },
  "salt-lake-city-ut": {
   "name": "Salt Lake City, UT",
-  "percentage": "29%"
+  "percentage": "29%",
+  "population": "199,723",
+  "urbanizedAreaPopulation": "1,178,533",
+  "cityType": "core"
  },
  "san-antonio-tx": {
   "name": "San Antonio, TX",
-  "percentage": "29%"
+  "percentage": "29%",
+  "population": "1,434,270",
+  "urbanizedAreaPopulation": "1,992,689",
+  "cityType": "core"
  },
  "san-bernardino-ca": {
   "name": "San Bernardino, CA",
-  "percentage": "49%"
+  "percentage": "49%",
+  "population": "222,101",
+  "urbanizedAreaPopulation": "2,276,703",
+  "cityType": "principal"
  },
  "san-diego-ca": {
   "name": "San Diego, CA",
-  "percentage": "13%"
+  "percentage": "13%",
+  "population": "1,385,922",
+  "urbanizedAreaPopulation": "3,070,300",
+  "cityType": "core"
  },
  "san-francisco-ca": {
   "name": "San Francisco, CA",
-  "percentage": "3%"
+  "percentage": "3%",
+  "population": "873,965",
+  "urbanizedAreaPopulation": "3,515,933",
+  "cityType": "core"
  },
  "san-jose-ca": {
   "name": "San Jose, CA",
-  "percentage": "18%"
+  "percentage": "18%",
+  "population": "1,014,545",
+  "urbanizedAreaPopulation": "1,837,446",
+  "cityType": "principal"
  },
  "san-juan-pr": {
   "name": "San Juan, PR",
-  "percentage": "41%"
+  "percentage": "41%",
+  "population": "342,259",
+  "urbanizedAreaPopulation": "1,814,587",
+  "cityType": "core"
  },
  "san-mateo-ca": {
   "name": "San Mateo, CA",
-  "percentage": "22%"
+  "percentage": "22%",
+  "population": "105,661",
+  "urbanizedAreaPopulation": "3,515,933",
+  "cityType": "suburb"
  },
  "santa-ana-ca": {
   "name": "Santa Ana, CA",
-  "percentage": "20%"
+  "percentage": "20%",
+  "population": "310,227",
+  "urbanizedAreaPopulation": "12,237,376",
+  "cityType": "principal"
  },
  "santa-barbara-ca": {
   "name": "Santa Barbara, CA",
-  "percentage": "27%"
+  "percentage": "27%",
+  "population": "88,665",
+  "urbanizedAreaPopulation": "199,023",
+  "cityType": "core"
  },
  "sarasota-fl": {
   "name": "Sarasota, FL",
-  "percentage": "29%"
+  "percentage": "29%",
+  "population": "54,840",
+  "urbanizedAreaPopulation": "779,075",
+  "cityType": "core"
  },
  "seattle-wa": {
   "name": "Seattle, WA",
-  "percentage": "9%"
+  "percentage": "9%",
+  "population": "735,157",
+  "urbanizedAreaPopulation": "3,544,011",
+  "cityType": "core"
  },
  "st-louis-mo": {
   "name": "St. Louis, MO",
-  "percentage": "27%"
+  "percentage": "27%",
+  "population": "301,578",
+  "urbanizedAreaPopulation": "2,156,323",
+  "cityType": "core"
  },
  "st-petersburg-fl": {
   "name": "St. Petersburg, FL",
-  "percentage": "28%"
+  "percentage": "28%",
+  "population": "258,308",
+  "urbanizedAreaPopulation": "2,783,045",
+  "cityType": "principal"
  },
  "stockton-ca": {
   "name": "Stockton, CA",
-  "percentage": "23%"
+  "percentage": "23%",
+  "population": "320,804",
+  "urbanizedAreaPopulation": "414,847",
+  "cityType": "principal"
  },
  "tampa-fl": {
   "name": "Tampa, FL",
-  "percentage": "29%"
+  "percentage": "29%",
+  "population": "382,769",
+  "urbanizedAreaPopulation": "2,783,045",
+  "cityType": "core"
  },
  "toledo-oh": {
   "name": "Toledo, OH",
-  "percentage": "27%"
+  "percentage": "27%",
+  "population": "270,880",
+  "urbanizedAreaPopulation": "497,952",
+  "cityType": "core"
  },
  "tucson-az": {
   "name": "Tucson, AZ",
-  "percentage": "18%"
+  "percentage": "18%",
+  "population": "542,629",
+  "urbanizedAreaPopulation": "875,441",
+  "cityType": "core"
  },
  "tulsa-ok": {
   "name": "Tulsa, OK",
-  "percentage": "31%"
+  "percentage": "31%",
+  "population": "413,066",
+  "urbanizedAreaPopulation": "722,810",
+  "cityType": "core"
  },
  "virginia-beach-va": {
   "name": "Virginia Beach, VA",
-  "percentage": "36%"
+  "percentage": "36%",
+  "population": "459,470",
+  "urbanizedAreaPopulation": "2,196,623",
+  "cityType": "suburb"
  },
  "washington-dc": {
   "name": "Washington, DC",
-  "percentage": "4%"
+  "percentage": "4%",
+  "population": "689,545",
+  "urbanizedAreaPopulation": "5,174,759",
+  "cityType": "core"
  },
  "wichita-ks": {
   "name": "Wichita, KS",
-  "percentage": "35%"
+  "percentage": "35%",
+  "population": "397,532",
+  "urbanizedAreaPopulation": "500,231",
+  "cityType": "core"
  },
  "worcester-ma": {
   "name": "Worcester, MA",
-  "percentage": "35%"
+  "percentage": "35%",
+  "population": "206,518",
+  "urbanizedAreaPopulation": "482,085",
+  "cityType": "principal"
  }
 }

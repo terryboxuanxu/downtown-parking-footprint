@@ -1,0 +1,1695 @@
+{
+ "source": "Parking Reform Network reform-map, data/core.json (MIT), github.com/ParkingReformNetwork/reform-map",
+ "cities": {
+  "albuquerque": {
+   "prnPlace": "Albuquerque, New Mexico, United States",
+   "pop": 560513,
+   "add_max": [
+    {
+     "status": "adopted",
+     "scope": [
+      "city center / business district",
+      "main street / special",
+      "transit-oriented"
+     ],
+     "land": [
+      "commercial",
+      "other"
+     ]
+    }
+   ],
+   "reduce_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "citywide",
+      "main street / special"
+     ],
+     "land": [
+      "all uses"
+     ]
+    }
+   ],
+   "rm_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "city center / business district",
+      "transit-oriented"
+     ],
+     "land": [
+      "all uses",
+      "commercial",
+      "other"
+     ]
+    }
+   ]
+  },
+  "atlanta": {
+   "prnPlace": "Atlanta, Georgia, United States",
+   "pop": 498715,
+   "add_max": [
+    {
+     "status": "adopted",
+     "scope": [
+      "main street / special",
+      "transit-oriented"
+     ],
+     "land": [
+      "all uses"
+     ]
+    }
+   ],
+   "reduce_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "citywide"
+     ],
+     "land": [
+      "all uses"
+     ]
+    }
+   ],
+   "rm_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "city center / business district",
+      "transit-oriented"
+     ],
+     "land": [
+      "all uses"
+     ]
+    }
+   ]
+  },
+  "austin": {
+   "prnPlace": "Austin, Texas, United States",
+   "pop": 974447,
+   "rm_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "citywide"
+     ],
+     "land": [
+      "all uses"
+     ],
+     "date": "2023-11-02"
+    }
+   ]
+  },
+  "baltimore": {
+   "prnPlace": "Baltimore, Maryland, United States",
+   "pop": 593490,
+   "add_max": [
+    {
+     "status": "adopted",
+     "scope": [
+      "citywide"
+     ],
+     "land": [
+      "commercial",
+      "industrial",
+      "medical",
+      "other",
+      "residential, multi-family"
+     ]
+    }
+   ],
+   "rm_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "citywide"
+     ],
+     "land": [
+      "all uses"
+     ],
+     "date": "2025-11-03"
+    }
+   ]
+  },
+  "birmingham": {
+   "prnPlace": "Birmingham, Alabama, United States",
+   "pop": 210928,
+   "add_max": [
+    {
+     "status": "adopted",
+     "scope": [
+      "citywide"
+     ],
+     "land": [
+      "all uses"
+     ],
+     "date": "2024-05-07"
+    }
+   ],
+   "rm_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "citywide"
+     ],
+     "land": [
+      "all uses"
+     ],
+     "date": "2024-05-07"
+    }
+   ],
+   "benefit_district": [
+    {
+     "status": "proposed",
+     "date": "2025"
+    }
+   ]
+  },
+  "boston": {
+   "prnPlace": "Boston, Massachusetts, United States",
+   "pop": 692600,
+   "add_max": [
+    {
+     "status": "adopted",
+     "scope": [
+      "citywide"
+     ],
+     "land": [
+      "all uses"
+     ]
+    }
+   ],
+   "rm_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "citywide"
+     ],
+     "land": [
+      "residential, all uses"
+     ]
+    },
+    {
+     "status": "proposed",
+     "scope": [
+      "citywide"
+     ],
+     "land": [
+      "residential, all uses"
+     ],
+     "date": "2025"
+    }
+   ]
+  },
+  "buffalo": {
+   "prnPlace": "Buffalo, New York, United States",
+   "pop": 255284,
+   "rm_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "citywide"
+     ],
+     "land": [
+      "all uses"
+     ],
+     "date": "2017-01-03"
+    }
+   ]
+  },
+  "charlotte": {
+   "prnPlace": "Charlotte, North Carolina, United States",
+   "pop": 885708,
+   "add_max": [
+    {
+     "status": "adopted",
+     "scope": [
+      "city center / business district",
+      "transit-oriented"
+     ],
+     "land": [
+      "all uses"
+     ]
+    }
+   ],
+   "reduce_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "citywide"
+     ],
+     "land": [
+      "all uses"
+     ]
+    }
+   ],
+   "rm_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "transit-oriented"
+     ],
+     "land": [
+      "all uses"
+     ]
+    }
+   ]
+  },
+  "chicago": {
+   "prnPlace": "Chicago, Illinois, United States",
+   "pop": 2693976,
+   "add_max": [
+    {
+     "status": "adopted",
+     "scope": [
+      "city center / business district",
+      "transit-oriented"
+     ],
+     "land": [
+      "commercial",
+      "residential, all uses"
+     ]
+    }
+   ],
+   "rm_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "city center / business district",
+      "transit-oriented"
+     ],
+     "land": [
+      "commercial",
+      "residential, all uses"
+     ]
+    },
+    {
+     "status": "adopted",
+     "scope": [
+      "transit-oriented"
+     ],
+     "land": [
+      "all uses"
+     ],
+     "date": "2025-07-16"
+    }
+   ]
+  },
+  "cincinnati": {
+   "prnPlace": "Cincinnati, Ohio, United States",
+   "pop": 303940,
+   "reduce_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "citywide"
+     ],
+     "land": [
+      "all uses"
+     ],
+     "date": "2024-06-05"
+    }
+   ],
+   "rm_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "city center / business district",
+      "transit-oriented"
+     ],
+     "land": [
+      "all uses"
+     ],
+     "date": "2024-06-05"
+    }
+   ]
+  },
+  "cleveland": {
+   "prnPlace": "Cleveland, Ohio, United States",
+   "pop": 381009,
+   "rm_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "city center / business district",
+      "transit-oriented"
+     ],
+     "land": [
+      "all uses"
+     ]
+    }
+   ]
+  },
+  "columbus": {
+   "prnPlace": "Columbus, Ohio, United States",
+   "pop": 898553,
+   "rm_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "city center / business district"
+     ],
+     "land": [
+      "all uses"
+     ]
+    }
+   ],
+   "benefit_district": [
+    {
+     "status": "adopted",
+     "date": "2019-01"
+    }
+   ]
+  },
+  "dallas": {
+   "prnPlace": "Dallas, Texas, United States",
+   "pop": 1343573,
+   "reduce_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "citywide"
+     ],
+     "land": [
+      "commercial",
+      "residential, all uses"
+     ],
+     "date": "2025-05-14"
+    }
+   ],
+   "rm_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "city center / business district"
+     ],
+     "land": [
+      "commercial",
+      "other"
+     ]
+    },
+    {
+     "status": "adopted",
+     "scope": [
+      "city center / business district",
+      "citywide",
+      "transit-oriented"
+     ],
+     "land": [
+      "all uses",
+      "commercial",
+      "industrial"
+     ],
+     "date": "2025-05-14"
+    }
+   ]
+  },
+  "denver": {
+   "prnPlace": "Denver, Colorado, United States",
+   "pop": 715522,
+   "add_max": [
+    {
+     "status": "adopted",
+     "scope": [
+      "city center / business district",
+      "transit-oriented"
+     ],
+     "land": [
+      "all uses"
+     ]
+    }
+   ],
+   "rm_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "citywide"
+     ],
+     "land": [
+      "all uses"
+     ],
+     "date": "2025-08-05"
+    }
+   ]
+  },
+  "detroit": {
+   "prnPlace": "Detroit, Michigan, United States",
+   "pop": 670031,
+   "add_max": [
+    {
+     "status": "adopted",
+     "scope": [
+      "main street / special"
+     ],
+     "land": [
+      "commercial",
+      "other",
+      "residential, low-density",
+      "residential, multi-family"
+     ],
+     "date": "2020"
+    }
+   ],
+   "rm_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "city center / business district"
+     ],
+     "land": [
+      "all uses"
+     ]
+    },
+    {
+     "status": "adopted",
+     "scope": [
+      "main street / special"
+     ],
+     "land": [
+      "commercial",
+      "other"
+     ],
+     "date": "2020"
+    }
+   ]
+  },
+  "elpaso": {
+   "prnPlace": "El Paso, Texas, United States",
+   "pop": 678815,
+   "rm_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "city center / business district"
+     ],
+     "land": [
+      "all uses"
+     ],
+     "date": "1952-04-03"
+    }
+   ]
+  },
+  "hartford": {
+   "prnPlace": "Hartford, Connecticut, United States",
+   "pop": 122105,
+   "add_max": [
+    {
+     "status": "adopted",
+     "scope": [
+      "citywide"
+     ],
+     "land": [
+      "all uses"
+     ],
+     "date": "2017-12-01"
+    }
+   ],
+   "rm_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "citywide"
+     ],
+     "land": [
+      "all uses"
+     ],
+     "date": "2017-12-01"
+    }
+   ]
+  },
+  "houston": {
+   "prnPlace": "Houston, Texas, United States",
+   "pop": 2320268,
+   "rm_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "city center / business district",
+      "transit-oriented"
+     ],
+     "land": [
+      "all uses"
+     ]
+    }
+   ]
+  },
+  "indianapolis": {
+   "prnPlace": "Indianapolis, Indiana, United States",
+   "pop": 876384,
+   "add_max": [
+    {
+     "status": "adopted",
+     "scope": [
+      "citywide"
+     ],
+     "land": [
+      "commercial",
+      "industrial",
+      "medical",
+      "other"
+     ]
+    }
+   ],
+   "reduce_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "main street / special"
+     ],
+     "land": [
+      "all uses"
+     ]
+    },
+    {
+     "status": "adopted",
+     "scope": [
+      "citywide"
+     ],
+     "land": [
+      "all uses"
+     ]
+    }
+   ],
+   "rm_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "city center / business district"
+     ],
+     "land": [
+      "all uses"
+     ]
+    }
+   ]
+  },
+  "jacksonville": {
+   "prnPlace": "Jacksonville, Florida, United States",
+   "pop": 911507,
+   "reduce_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "citywide"
+     ],
+     "land": [
+      "industrial"
+     ],
+     "date": "2025-10-28"
+    }
+   ],
+   "rm_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "city center / business district"
+     ],
+     "land": [
+      "all uses"
+     ]
+    }
+   ]
+  },
+  "kansascity": {
+   "prnPlace": "Kansas City, Missouri, United States",
+   "pop": 495327,
+   "add_max": [
+    {
+     "status": "adopted",
+     "scope": [
+      "citywide"
+     ],
+     "land": [
+      "all uses"
+     ],
+     "date": "2026-04-09"
+    }
+   ],
+   "rm_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "city center / business district"
+     ],
+     "land": [
+      "all uses"
+     ]
+    },
+    {
+     "status": "adopted",
+     "scope": [
+      "city center / business district",
+      "main street / special"
+     ],
+     "land": [
+      "all uses"
+     ],
+     "date": "2026-04-09"
+    }
+   ]
+  },
+  "lasvegas": {
+   "prnPlace": "Las Vegas, Nevada, United States",
+   "pop": 641903,
+   "add_max": [
+    {
+     "status": "adopted",
+     "scope": [
+      "city center / business district"
+     ],
+     "land": [
+      "all uses"
+     ]
+    }
+   ],
+   "reduce_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "city center / business district"
+     ],
+     "land": [
+      "all uses"
+     ]
+    }
+   ],
+   "rm_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "city center / business district"
+     ],
+     "land": [
+      "commercial",
+      "other"
+     ]
+    }
+   ]
+  },
+  "losangeles": {
+   "prnPlace": "Los Angeles, California, United States",
+   "pop": 3979576,
+   "rm_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "city center / business district"
+     ],
+     "land": [
+      "all uses"
+     ]
+    },
+    {
+     "status": "proposed",
+     "scope": [
+      "citywide"
+     ],
+     "land": [
+      "all uses"
+     ]
+    }
+   ]
+  },
+  "louisville": {
+   "prnPlace": "Louisville, Kentucky, United States",
+   "pop": 617790,
+   "add_max": [
+    {
+     "status": "adopted",
+     "scope": [
+      "citywide"
+     ],
+     "land": [
+      "all uses"
+     ]
+    }
+   ],
+   "reduce_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "city center / business district",
+      "citywide",
+      "transit-oriented"
+     ],
+     "land": [
+      "all uses",
+      "commercial"
+     ]
+    }
+   ],
+   "rm_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "city center / business district"
+     ],
+     "land": [
+      "all uses"
+     ]
+    }
+   ]
+  },
+  "memphis": {
+   "prnPlace": "Memphis, Tennessee, United States",
+   "pop": 633104,
+   "reduce_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "city center / business district",
+      "citywide"
+     ],
+     "land": [
+      "all uses",
+      "commercial",
+      "industrial",
+      "medical",
+      "other",
+      "residential, all uses"
+     ]
+    },
+    {
+     "status": "proposed",
+     "scope": [
+      "citywide",
+      "main street / special"
+     ],
+     "land": [
+      "all uses",
+      "residential, all uses"
+     ]
+    }
+   ],
+   "rm_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "city center / business district"
+     ],
+     "land": [
+      "all uses",
+      "commercial",
+      "other"
+     ],
+     "date": "2024-08-20"
+    },
+    {
+     "status": "proposed",
+     "scope": [
+      "main street / special"
+     ],
+     "land": [
+      "all uses"
+     ],
+     "date": "2026"
+    }
+   ]
+  },
+  "miami": {
+   "prnPlace": "Miami, Florida, United States",
+   "pop": 467963,
+   "add_max": [
+    {
+     "status": "adopted",
+     "scope": [
+      "main street / special"
+     ],
+     "land": [
+      "residential, all uses"
+     ]
+    }
+   ],
+   "reduce_min": [
+    {
+     "status": "repealed",
+     "scope": [
+      "city center / business district",
+      "transit-oriented"
+     ],
+     "land": [
+      "all uses"
+     ]
+    },
+    {
+     "status": "adopted",
+     "scope": [
+      "city center / business district",
+      "citywide",
+      "main street / special",
+      "transit-oriented"
+     ],
+     "land": [
+      "all uses",
+      "commercial",
+      "other",
+      "residential, all uses"
+     ]
+    }
+   ],
+   "rm_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "city center / business district",
+      "transit-oriented"
+     ],
+     "land": [
+      "residential, all uses"
+     ]
+    }
+   ]
+  },
+  "milwaukee": {
+   "prnPlace": "Milwaukee, Wisconsin, United States",
+   "pop": 577222,
+   "add_max": [
+    {
+     "status": "adopted",
+     "scope": [
+      "citywide"
+     ],
+     "land": [
+      "residential, low-density"
+     ]
+    }
+   ],
+   "reduce_min": [
+    {
+     "status": "proposed",
+     "scope": [
+      "citywide"
+     ],
+     "land": [
+      "residential, all uses"
+     ],
+     "date": "2025"
+    },
+    {
+     "status": "adopted",
+     "scope": [
+      "city center / business district",
+      "citywide",
+      "transit-oriented"
+     ],
+     "land": [
+      "all uses",
+      "commercial",
+      "industrial",
+      "medical",
+      "other",
+      "residential, multi-family"
+     ]
+    }
+   ],
+   "rm_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "city center / business district"
+     ],
+     "land": [
+      "all uses"
+     ]
+    },
+    {
+     "status": "proposed",
+     "scope": [
+      "citywide"
+     ],
+     "land": [
+      "all uses"
+     ],
+     "date": "2025"
+    },
+    {
+     "status": "adopted",
+     "scope": [
+      "citywide"
+     ],
+     "land": [
+      "other",
+      "residential, low-density"
+     ]
+    }
+   ]
+  },
+  "minneapolis": {
+   "prnPlace": "Minneapolis, Minnesota, United States",
+   "pop": 429606,
+   "add_max": [
+    {
+     "status": "adopted",
+     "scope": [
+      "citywide"
+     ],
+     "land": [
+      "all uses"
+     ],
+     "date": "2021-05-14"
+    }
+   ],
+   "rm_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "citywide"
+     ],
+     "land": [
+      "all uses"
+     ],
+     "date": "2021-05-14"
+    }
+   ]
+  },
+  "nashville": {
+   "prnPlace": "Nashville, Tennessee, United States",
+   "pop": 692587,
+   "add_max": [
+    {
+     "status": "adopted",
+     "scope": [
+      "city center / business district",
+      "main street / special"
+     ],
+     "land": [
+      "all uses"
+     ]
+    }
+   ],
+   "reduce_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "citywide"
+     ],
+     "land": [
+      "all uses"
+     ]
+    }
+   ],
+   "rm_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "city center / business district",
+      "main street / special"
+     ],
+     "land": [
+      "all uses"
+     ]
+    }
+   ]
+  },
+  "neworleans": {
+   "prnPlace": "New Orleans, Louisiana, United States",
+   "pop": 390144,
+   "add_max": [
+    {
+     "status": "adopted",
+     "scope": [
+      "citywide"
+     ],
+     "land": [
+      "all uses"
+     ]
+    }
+   ],
+   "rm_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "city center / business district",
+      "main street / special"
+     ],
+     "land": [
+      "all uses"
+     ]
+    }
+   ]
+  },
+  "newyork": {
+   "prnPlace": "New York City, New York, United States",
+   "pop": 8336817,
+   "add_max": [
+    {
+     "status": "adopted",
+     "scope": [
+      "city center / business district",
+      "transit-oriented"
+     ],
+     "land": [
+      "all uses"
+     ]
+    }
+   ],
+   "rm_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "city center / business district",
+      "transit-oriented"
+     ],
+     "land": [
+      "all uses",
+      "residential, all uses"
+     ],
+     "date": "2024-12-05"
+    }
+   ]
+  },
+  "oklahomacity": {
+   "prnPlace": "Oklahoma City, Oklahoma, United States",
+   "pop": 681054,
+   "rm_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "city center / business district"
+     ],
+     "land": [
+      "all uses"
+     ]
+    }
+   ]
+  },
+  "omaha": {
+   "prnPlace": "Omaha, Nebraska, United States",
+   "pop": 478192,
+   "add_max": [
+    {
+     "status": "proposed",
+     "scope": [
+      "citywide"
+     ],
+     "land": [
+      "all uses"
+     ],
+     "date": "2010"
+    }
+   ],
+   "reduce_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "citywide"
+     ],
+     "land": [
+      "residential, all uses"
+     ],
+     "date": "2026-10-06"
+    },
+    {
+     "status": "adopted",
+     "scope": [
+      "citywide"
+     ],
+     "land": [
+      "all uses"
+     ]
+    }
+   ],
+   "rm_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "city center / business district",
+      "transit-oriented"
+     ],
+     "land": [
+      "all uses"
+     ]
+    }
+   ]
+  },
+  "orlando": {
+   "prnPlace": "Orlando, Florida, United States",
+   "pop": 307573,
+   "add_max": [
+    {
+     "status": "adopted",
+     "scope": [
+      "citywide"
+     ],
+     "land": [
+      "commercial",
+      "industrial",
+      "medical",
+      "other"
+     ]
+    }
+   ],
+   "reduce_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "city center / business district"
+     ],
+     "land": [
+      "all uses"
+     ]
+    }
+   ],
+   "rm_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "city center / business district"
+     ],
+     "land": [
+      "all uses"
+     ]
+    }
+   ]
+  },
+  "philadelphia": {
+   "prnPlace": "Philadelphia, Pennsylvania, United States",
+   "pop": 1584064,
+   "rm_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "city center / business district"
+     ],
+     "land": [
+      "commercial",
+      "residential, all uses"
+     ]
+    }
+   ]
+  },
+  "phoenix": {
+   "prnPlace": "Phoenix, Arizona, United States",
+   "pop": 1680992,
+   "add_max": [
+    {
+     "status": "adopted",
+     "scope": [
+      "citywide",
+      "transit-oriented"
+     ],
+     "land": [
+      "all uses",
+      "commercial"
+     ]
+    }
+   ],
+   "reduce_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "citywide",
+      "transit-oriented"
+     ],
+     "land": [
+      "all uses",
+      "commercial",
+      "residential, all uses"
+     ]
+    }
+   ],
+   "rm_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "city center / business district"
+     ],
+     "land": [
+      "commercial",
+      "residential, all uses"
+     ]
+    }
+   ]
+  },
+  "pittsburgh": {
+   "prnPlace": "Pittsburgh, Pennsylvania, United States",
+   "pop": 300286,
+   "add_max": [
+    {
+     "status": "adopted",
+     "scope": [
+      "citywide"
+     ],
+     "land": [
+      "all uses"
+     ]
+    }
+   ],
+   "reduce_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "city center / business district"
+     ],
+     "land": [
+      "all uses"
+     ]
+    }
+   ],
+   "rm_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "citywide"
+     ],
+     "land": [
+      "all uses"
+     ],
+     "date": "2026-10-27"
+    }
+   ]
+  },
+  "portland": {
+   "prnPlace": "Portland, Oregon, United States",
+   "pop": 654741,
+   "add_max": [
+    {
+     "status": "adopted",
+     "scope": [
+      "citywide"
+     ],
+     "land": [
+      "commercial",
+      "industrial",
+      "medical",
+      "other",
+      "residential, low-density",
+      "residential, multi-family"
+     ]
+    }
+   ],
+   "rm_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "citywide"
+     ],
+     "land": [
+      "all uses"
+     ],
+     "date": "2023-06-30"
+    }
+   ]
+  },
+  "raleigh": {
+   "prnPlace": "Raleigh, North Carolina, United States",
+   "pop": 467665,
+   "add_max": [
+    {
+     "status": "adopted",
+     "scope": [
+      "citywide"
+     ],
+     "land": [
+      "commercial",
+      "industrial",
+      "other",
+      "residential, multi-family"
+     ],
+     "date": "2022-03-15"
+    }
+   ],
+   "rm_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "citywide"
+     ],
+     "land": [
+      "all uses"
+     ],
+     "date": "2022-03-15"
+    }
+   ]
+  },
+  "richmond": {
+   "prnPlace": "Richmond, Virginia, United States",
+   "pop": 230436,
+   "rm_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "citywide"
+     ],
+     "land": [
+      "all uses"
+     ],
+     "date": "2023-04-24"
+    }
+   ]
+  },
+  "sacramento": {
+   "prnPlace": "Sacramento, California, United States",
+   "pop": 513624,
+   "add_max": [
+    {
+     "status": "adopted",
+     "scope": [
+      "city center / business district"
+     ],
+     "land": [
+      "commercial",
+      "other",
+      "residential, multi-family"
+     ]
+    },
+    {
+     "status": "proposed",
+     "scope": [
+      "city center / business district",
+      "transit-oriented"
+     ],
+     "land": [
+      "commercial",
+      "residential, all uses"
+     ],
+     "date": "2025"
+    }
+   ],
+   "rm_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "citywide"
+     ],
+     "land": [
+      "all uses"
+     ],
+     "date": "2024-03-28"
+    }
+   ]
+  },
+  "saltlakecity": {
+   "prnPlace": "Salt Lake City, Utah, United States",
+   "pop": 200478,
+   "add_max": [
+    {
+     "status": "adopted",
+     "scope": [
+      "citywide",
+      "transit-oriented"
+     ],
+     "land": [
+      "commercial",
+      "industrial",
+      "medical",
+      "other",
+      "residential, low-density",
+      "residential, multi-family"
+     ]
+    }
+   ],
+   "reduce_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "citywide",
+      "transit-oriented"
+     ],
+     "land": [
+      "commercial",
+      "industrial",
+      "other",
+      "residential, all uses"
+     ],
+     "date": "2021-02-16"
+    },
+    {
+     "status": "adopted",
+     "scope": [
+      "main street / special"
+     ],
+     "land": [
+      "residential, multi-family"
+     ],
+     "date": "2025-12-09"
+    }
+   ],
+   "rm_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "transit-oriented"
+     ],
+     "land": [
+      "commercial",
+      "industrial",
+      "other",
+      "residential, all uses"
+     ]
+    }
+   ]
+  },
+  "sanantonio": {
+   "prnPlace": "San Antonio, Texas, United States",
+   "pop": 1547253,
+   "rm_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "city center / business district"
+     ],
+     "land": [
+      "all uses"
+     ]
+    }
+   ]
+  },
+  "sandiego": {
+   "prnPlace": "San Diego, California, United States",
+   "pop": 1423851,
+   "rm_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "transit-oriented"
+     ],
+     "land": [
+      "all uses"
+     ]
+    }
+   ]
+  },
+  "sanfrancisco": {
+   "prnPlace": "San Francisco, California, United States",
+   "pop": 881549,
+   "add_max": [
+    {
+     "status": "adopted",
+     "scope": [
+      "citywide"
+     ],
+     "land": [
+      "commercial",
+      "industrial",
+      "medical",
+      "other",
+      "residential, low-density",
+      "residential, multi-family"
+     ],
+     "date": "2018-12-11"
+    }
+   ],
+   "rm_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "citywide"
+     ],
+     "land": [
+      "all uses"
+     ],
+     "date": "2018-12-11"
+    }
+   ]
+  },
+  "seattle": {
+   "prnPlace": "Seattle, Washington, United States",
+   "pop": 753675,
+   "add_max": [
+    {
+     "status": "adopted",
+     "scope": [
+      "city center / business district",
+      "main street / special",
+      "transit-oriented"
+     ],
+     "land": [
+      "all uses",
+      "commercial"
+     ]
+    }
+   ],
+   "reduce_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "main street / special"
+     ],
+     "land": [
+      "commercial",
+      "residential, all uses"
+     ]
+    }
+   ],
+   "rm_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "city center / business district",
+      "main street / special",
+      "transit-oriented"
+     ],
+     "land": [
+      "commercial",
+      "residential, multi-family"
+     ]
+    }
+   ]
+  },
+  "stlouis": {
+   "prnPlace": "St. Louis, Missouri, United States",
+   "pop": 308174,
+   "add_max": [
+    {
+     "status": "proposed",
+     "scope": [
+      "citywide"
+     ],
+     "land": [
+      "all uses"
+     ],
+     "date": "2013-01-09"
+    }
+   ],
+   "reduce_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "transit-oriented"
+     ],
+     "land": [
+      "commercial",
+      "other",
+      "residential, all uses"
+     ],
+     "date": "2024-08-14"
+    }
+   ],
+   "rm_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "city center / business district"
+     ],
+     "land": [
+      "all uses"
+     ]
+    },
+    {
+     "status": "proposed",
+     "scope": [
+      "citywide"
+     ],
+     "land": [
+      "all uses"
+     ],
+     "date": "2013-01-09"
+    }
+   ]
+  },
+  "tampa": {
+   "prnPlace": "Tampa, Florida, United States",
+   "pop": 384959,
+   "add_max": [
+    {
+     "status": "adopted",
+     "scope": [
+      "main street / special"
+     ],
+     "land": [
+      "all uses"
+     ]
+    }
+   ],
+   "reduce_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "city center / business district"
+     ],
+     "land": [
+      "all uses"
+     ]
+    }
+   ]
+  },
+  "tucson": {
+   "prnPlace": "Tucson, Arizona, United States",
+   "pop": 542629,
+   "reduce_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "city center / business district",
+      "citywide"
+     ],
+     "land": [
+      "all uses",
+      "commercial",
+      "other",
+      "residential, low-density"
+     ]
+    }
+   ]
+  },
+  "washington": {
+   "prnPlace": "Washington, District of Columbia, United States",
+   "pop": 705749,
+   "add_max": [
+    {
+     "status": "adopted",
+     "scope": [
+      "citywide"
+     ],
+     "land": [
+      "all uses"
+     ]
+    }
+   ],
+   "reduce_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "citywide",
+      "transit-oriented"
+     ],
+     "land": [
+      "all uses"
+     ]
+    }
+   ],
+   "rm_min": [
+    {
+     "status": "adopted",
+     "scope": [
+      "city center / business district",
+      "main street / special"
+     ],
+     "land": [
+      "all uses"
+     ]
+    },
+    {
+     "status": "adopted",
+     "scope": [
+      "citywide"
+     ],
+     "land": [
+      "commercial",
+      "other"
+     ]
+    }
+   ]
+  }
+ }
+}

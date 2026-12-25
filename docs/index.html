@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Downtown Parking Footprint</title>
-  <meta name="description" content="How much downtown land U.S. cities give to surface parking, measured lot by lot from open data, with each lot screened as a possible redevelopment candidate.">
+  <meta name="description" content="How much downtown land 50 U.S. cities give to surface parking, how much of it sits near rail transit, and which parking rules apply, measured lot by lot from open data.">
   <meta property="og:title" content="Downtown Parking Footprint">
   <meta property="og:image" content="https://terryboxuanxu.github.io/downtown-parking-footprint/img/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta property="og:description" content="How much downtown land U.S. cities give to surface parking, measured lot by lot from open data.">
+  <meta property="og:description" content="How much downtown land U.S. cities give to surface parking, how much of it sits near rail transit, and which parking rules apply, measured lot by lot from open data.">
   <meta name="theme-color" content="#0f0f11">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231c1c1f'/%3E%3Cg fill='%23f5f5f7' fill-opacity='.35'%3E%3Crect x='6' y='6' width='6' height='6' rx='1.5'/%3E%3Crect x='13' y='6' width='6' height='6' rx='1.5'/%3E%3Crect x='20' y='6' width='6' height='6' rx='1.5'/%3E%3Crect x='6' y='13' width='6' height='6' rx='1.5'/%3E%3Crect x='20' y='13' width='6' height='6' rx='1.5'/%3E%3Crect x='6' y='20' width='6' height='6' rx='1.5'/%3E%3Crect x='13' y='20' width='6' height='6' rx='1.5'/%3E%3C/g%3E%3Crect x='13' y='13' width='13' height='13' rx='2' fill='%23e9a577'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
@@ -18,6 +18,7 @@
   <link rel="preload" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" as="script" crossorigin>
   <link rel="preload" href="data/index.json" as="fetch" crossorigin>
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+  <script>if (/^#\/[a-z]/.test(location.hash)) { document.documentElement.classList.add('deeplink'); }</script>
   <style>
     /* One palette: graphite neutrals, one warm accent (surface lots), one cool accent (candidates). */
     :root {
@@ -68,39 +69,156 @@
       background-image: linear-gradient(45deg, transparent 50%, rgba(245,245,247,.66) 50%), linear-gradient(135deg, rgba(245,245,247,.66) 50%, transparent 50%); background-position: calc(100% - 13px) 50%, calc(100% - 9px) 50%; background-size: 4px 4px; background-repeat: no-repeat; }
     select option { background: #1c1c1f; }
 
-    /* ---------- landing ---------- */
-    .hero { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 24px;
-      background: linear-gradient(180deg, rgba(15,15,17,.62) 0%, rgba(15,15,17,.38) 50%, rgba(15,15,17,.7) 100%);
-      -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
-      transform: translateY(-100%); transition: transform 1.1s var(--ease); }
-    .hero.in { transform: translateY(0); }
-    /* the full-screen blur is the most expensive thing on the page: drop it while the cover slides away */
-    .hero { will-change: transform; transition: transform 1.1s var(--ease), background-color .25s; }
-    .hero.out { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(15,15,17,.88); }
-    body.entered .hero { visibility: hidden; transition: transform 1.1s var(--ease), visibility 0s 1.1s; }
     /* phones and "reduce transparency": solid panels instead of live blur over the map */
     @media (max-width: 760px), (prefers-reduced-transparency: reduce) {
       .glass, .maplibregl-popup-content, .tip, .sugg { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
       .glass, .sheet .body.glass, .maplibregl-popup .maplibregl-popup-content { background: #1c1c1f; } .tip, .sugg { background: rgba(36,36,40,.96); }
     }
-    .hero.out { transform: translateY(-100%); transition-duration: .85s; }
     .progress { position: absolute; top: 0; left: 0; height: 2px; width: 0; background: var(--ink); opacity: .7; transition: width .4s var(--ease), opacity .6s ease .3s; }
-    .hero-inner { width: min(780px, 100%); text-align: center; opacity: 0; transform: translateY(14px); transition: opacity .8s ease .55s, transform .8s var(--ease) .55s; }
-    .hero.in .hero-inner { opacity: 1; transform: none; }
-    .logo { width: 44px; height: 44px; margin: 0 auto 18px; display: block; }
-    .hero h1 { font-size: clamp(42px, 7.4vw, 82px); font-weight: 300; letter-spacing: -0.04em; line-height: 1; margin: 14px 0 20px; }
-    .hero h1 b { font-weight: 700; }
-    .lede { font-size: clamp(16px, 2vw, 19px); line-height: 1.5; color: var(--ink-2); margin: 0 auto 28px; max-width: 580px; }
-    .finding { display: inline-flex; align-items: center; gap: 14px; padding: 14px 20px; border-radius: 18px; border: .5px solid var(--line-2); background: rgba(255,255,255,.04); margin: 0 auto 30px; text-align: left; max-width: 560px; }
-    .finding[hidden] { display: none; }
-    .finding .n { font-size: 40px; font-weight: 200; letter-spacing: -0.03em; color: var(--lot-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .finding .t { font-size: 14px; line-height: 1.45; color: var(--ink-2); }
-    .cta { font-size: 15px; font-weight: 500; padding: 14px 30px; border-radius: 999px; border: 0; background: var(--ink); color: var(--g0); transition: transform .3s var(--spring); }
-    .cta:hover { transform: scale(1.04); } .cta:active { transform: scale(.98); }
-    .hint { margin-top: 16px; font-size: 12px; color: var(--ink-3); }
-    .hint svg { width: 14px; height: 14px; vertical-align: -3px; stroke: currentColor; fill: none; stroke-width: 1.8; animation: bob 1.8s ease-in-out infinite; }
-    @keyframes bob { 50% { transform: translateY(3px); } }
-    .meta { margin-top: 22px; font-size: 11.5px; color: var(--ink-3); line-height: 1.6; }
+    /* ---------- guided story (story.js) ---------- */
+    .story { --s-bg: #04070d; --s-ink: #f5f7fa; --s-ink2: #cfd8e3; --s-ink3: #9ba7b6; --s-blue: #8fcbff; --s-warm: #ffc98a; --s-risk: #ff9a66; --s-lot: #e9a577;
+      --s-left: clamp(24px, 6vw, 96px); --s-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      position: fixed; inset: 0; z-index: 30; pointer-events: none; color: var(--s-ink); font-family: var(--s-font); transition: opacity .6s ease, visibility 0s 0s; }
+    .story.out { opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s .6s; }
+    .deeplink .story { display: none; }
+    .story button { font-family: var(--s-font); }
+    /* the shade ends just past the text column (its width follows the slide), so the map stays bright beside it */
+    @property --s-colw { syntax: "<length>"; inherits: true; initial-value: 460px; }
+    .s-shade { position: absolute; inset: 0; transition: --s-colw .8s cubic-bezier(.65,0,.35,1); background:
+      linear-gradient(180deg, rgba(4,7,13,.6) 0, rgba(4,7,13,0) 16%, rgba(4,7,13,0) 84%, rgba(4,7,13,.55) 100%),
+      linear-gradient(90deg, rgba(4,7,13,.97) 0, rgba(4,7,13,.9) calc(var(--s-left) + var(--s-colw) - 140px), rgba(4,7,13,.45) calc(var(--s-left) + var(--s-colw) + 10px), rgba(4,7,13,0) calc(var(--s-left) + var(--s-colw) + 70px)); }
+    .story .progress { z-index: 3; }
+    .s-bar { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: rgba(255,255,255,.06); z-index: 2; }
+    .s-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--s-blue), var(--s-warm) 60%, var(--s-risk)); border-radius: 0 2px 2px 0; transition: width .7s cubic-bezier(.65,0,.35,1); }
+    .s-top { position: absolute; top: 22px; left: var(--s-left); right: 26px; display: flex; align-items: center; justify-content: space-between; gap: 12px; pointer-events: none; z-index: 2; }
+    .s-brand { display: flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--s-ink3); font-weight: 600; }
+    .s-brand svg { width: 22px; height: 22px; }
+    .s-glass { pointer-events: auto; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16); border-radius: 999px; color: var(--s-ink);
+      -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); transition: background .2s, border-color .2s, transform .25s var(--spring); }
+    .s-glass:hover { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.3); }
+    button.s-glass:active { transform: scale(.97); }
+    .s-skip { padding: 9px 16px; font-size: 13px; font-weight: 500; }
+    .s-stage { position: absolute; inset: 0; }
+    .s-slide { position: absolute; inset: 0; display: flex; align-items: center; padding: 84px 0 84px var(--s-left); visibility: hidden; }
+    .s-slide.on { visibility: visible; }
+    .s-col { width: 460px; max-width: calc(100vw - var(--s-left) - 120px); pointer-events: auto; }
+    .s-col.wide { width: 600px; }
+    .s-label { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; font-size: 12px; font-weight: 650; letter-spacing: .16em; text-transform: uppercase; color: var(--c, var(--s-blue)); }
+    .s-label::before { content: ""; width: 20px; height: 2px; border-radius: 1px; background: currentColor; }
+    .s-title { margin: 0 0 20px; font-size: clamp(34px, 3.3vw, 52px); line-height: 1.04; letter-spacing: -0.04em; font-weight: 700; text-wrap: balance; }
+    .s-title .s-w-mask { padding: .1em .09em .16em; margin: -.1em -.09em -.16em; }
+    .s-big { display: flex; align-items: flex-end; gap: 16px; margin: 0 0 16px; }
+    .s-num { font-size: clamp(60px, 6vw, 96px); font-weight: 700; letter-spacing: -0.05em; line-height: .92; font-variant-numeric: tabular-nums; padding: 0 .04em .06em 0;
+      background: linear-gradient(180deg, #ffffff 25%, var(--s-blue) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; white-space: nowrap; }
+    .s-unit { font-size: 15px; line-height: 1.35; color: var(--s-ink2); max-width: 210px; padding-bottom: 8px; }
+    .s-p { margin: 0 0 14px; font-size: 17px; line-height: 1.55; color: var(--s-ink2); max-width: 470px; }
+    .s-p b { color: var(--s-ink); font-weight: 600; }
+    .s-more { font-size: 15px; color: var(--s-ink3); }
+    .s-src { margin: 18px 0 0; font-size: 12px; line-height: 1.5; color: var(--s-ink3); opacity: .85; max-width: 520px; }
+    .s-src a { color: inherit; }
+    .s-chart { position: relative; margin: 16px 0 8px; }
+    .s-chart svg { display: block; overflow: visible; font-family: var(--s-font); }
+    .s-chart text { fill: var(--s-ink3); font-size: 11px; }
+    .s-chart .lab { fill: var(--s-ink2); }
+    .s-chart .hi { fill: var(--s-ink); font-weight: 600; }
+    .s-chart [data-tip] { cursor: default; }
+    .s-chart .click { cursor: pointer; }
+    .s-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 4px 0 6px; font-size: 12.5px; color: var(--s-ink2); }
+    .s-legend span { display: inline-flex; align-items: center; gap: 7px; }
+    .s-legend svg { width: 14px; height: 14px; flex: 0 0 14px; }
+    .s-list { list-style: none; margin: 6px 0 0; padding: 0; }
+    .s-list li { position: relative; padding: 0 0 12px 24px; font-size: 16px; line-height: 1.5; color: var(--s-ink2); }
+    .s-list li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 10px; height: 2px; border-radius: 1px; background: var(--c, var(--s-risk)); }
+    .s-list b { color: var(--s-ink); font-weight: 600; }
+    .s-btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 0; }
+    .s-btn { padding: 12px 20px; font-size: 14px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+    .s-btn.primary { background: var(--s-ink); color: var(--s-bg); border-color: var(--s-ink); }
+    .s-btn.primary:hover { background: #fff; }
+    .s-btn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .s-dots { position: absolute; right: 26px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: 4px; pointer-events: auto; z-index: 2; }
+    .s-dots button { position: relative; width: 22px; height: 18px; border: 0; padding: 0; background: transparent; display: grid; place-items: center; }
+    .s-dots button i { display: block; width: 7px; height: 7px; border-radius: 999px; background: rgba(255,255,255,.3); transition: height .45s cubic-bezier(.65,0,.35,1), background .3s; }
+    .s-dots button:hover i { background: rgba(255,255,255,.7); }
+    .s-dots button.on { height: 34px; } .s-dots button.on i { height: 26px; background: var(--s-ink); }
+    .s-dots button::after { content: attr(data-label); position: absolute; right: 28px; top: 50%; transform: translate(6px, -50%); white-space: nowrap; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--s-ink2); background: rgba(4,7,13,.85); border: 1px solid rgba(255,255,255,.12); padding: 5px 9px; border-radius: 8px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
+    .s-dots button:hover::after, .s-dots button:focus-visible::after { opacity: 1; transform: translate(0, -50%); }
+    .s-ctl { position: absolute; right: 26px; bottom: 24px; display: flex; align-items: center; gap: 2px; padding: 4px; z-index: 2; }
+    .s-ctl button { width: 36px; height: 36px; border: 0; border-radius: 999px; background: transparent; color: var(--s-ink); display: grid; place-items: center; padding: 0; transition: background .2s; }
+    .s-ctl button:hover { background: rgba(255,255,255,.12); } .s-ctl button:disabled { opacity: .3; cursor: default; background: transparent; }
+    .s-ctl svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .s-count { min-width: 64px; text-align: center; font-size: 13px; color: var(--s-ink2); font-variant-numeric: tabular-nums; }
+    .s-count b { color: var(--s-ink); font-weight: 600; }
+    .s-hint { position: absolute; left: var(--s-left); bottom: 28px; margin: 0; font-size: 12px; color: var(--s-ink3); display: flex; align-items: center; gap: 8px; transition: opacity .5s; z-index: 2; }
+    .s-hint kbd { font-family: var(--s-font); font-size: 11px; padding: 2px 6px; border-radius: 5px; border: 1px solid rgba(255,255,255,.2); color: var(--s-ink2); }
+    .s-hint.gone { opacity: 0; }
+    .s-attr { position: absolute; right: 26px; bottom: 6px; margin: 0; font-size: 9.5px; color: rgba(245,247,250,.32); z-index: 2; pointer-events: auto; }
+    .s-attr a { color: inherit; }
+    .s-tip { position: fixed; left: 0; top: 0; z-index: 70; pointer-events: none; max-width: 270px; padding: 8px 11px; border-radius: 10px; font-size: 12.5px; line-height: 1.45; color: var(--s-ink);
+      background: rgba(10,14,22,.95); border: 1px solid rgba(255,255,255,.14); box-shadow: 0 12px 34px rgba(0,0,0,.45); opacity: 0; transform: translateY(4px); transition: opacity .15s, transform .15s; }
+    .s-tip.show { opacity: 1; transform: none; }
+    .s-tip b { font-weight: 650; }
+    .s-noscript { position: absolute; left: var(--s-left); bottom: 80px; max-width: 460px; color: var(--s-ink2); pointer-events: auto; }
+    @media (max-height: 860px) and (min-width: 761px) {
+      .s-slide { padding-top: 70px; padding-bottom: 64px; }
+      .s-title { font-size: clamp(30px, 2.9vw, 44px); margin-bottom: 14px; } .s-label { margin-bottom: 12px; }
+      .s-num { font-size: clamp(52px, 5vw, 76px); } .s-big { margin-bottom: 10px; }
+      .s-p { font-size: 16px; margin-bottom: 10px; } .s-more { font-size: 14px; } .s-src { margin-top: 12px; } .s-chart { margin: 10px 0 6px; }
+    }
+    @media (max-height: 700px) and (min-width: 761px) { .s-more { display: none; } .s-title { font-size: clamp(28px, 2.6vw, 38px); } .s-num { font-size: 56px; } }
+    @media (max-width: 760px) {
+      .s-shade { background: linear-gradient(0deg, rgba(4,7,13,.98) 0, rgba(4,7,13,.95) 50%, rgba(4,7,13,.55) 60%, rgba(4,7,13,0) 70%),
+        linear-gradient(180deg, rgba(4,7,13,.7) 0, rgba(4,7,13,0) 14%); }
+      .s-top { top: 12px; left: 16px; right: 12px; } .s-brand span { display: none; } .s-skip { padding: 8px 13px; font-size: 12.5px; }
+      .s-slide { align-items: flex-end; padding: 0 18px calc(70px + env(safe-area-inset-bottom)); }
+      .s-col, .s-col.wide { width: 100%; max-width: none; }
+      .s-label { font-size: 11px; margin-bottom: 10px; }
+      .s-title { font-size: 28px; margin-bottom: 10px; }
+      .s-num { font-size: 52px; } .s-unit { font-size: 13.5px; padding-bottom: 4px; } .s-big { margin-bottom: 8px; gap: 12px; }
+      .s-p { font-size: 15px; line-height: 1.5; margin-bottom: 8px; } .s-more { display: none; }
+      .s-src { font-size: 11px; margin-top: 8px; } .s-chart { margin: 8px 0 4px; } .s-legend { font-size: 11.5px; gap: 4px 12px; }
+      .s-list li { font-size: 14.5px; padding-bottom: 8px; }
+      .s-btns { margin-top: 14px; gap: 8px; } .s-btn { padding: 10px 15px; font-size: 13px; }
+      .s-dots { display: none; }
+      .s-ctl { right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); }
+      .s-hint { left: 18px; bottom: calc(24px + env(safe-area-inset-bottom)); }
+      .s-attr { right: auto; left: 18px; bottom: calc(4px + env(safe-area-inset-bottom)); }
+    }
+    @media (max-width: 760px) and (max-height: 700px) { .s-title { font-size: 24px; } .s-num { font-size: 44px; } .s-p { font-size: 14px; } }
+    @media (max-height: 520px) and (orientation: landscape) {
+      .s-shade { background: linear-gradient(90deg, rgba(4,7,13,.97) 0, rgba(4,7,13,.9) 44%, rgba(4,7,13,0) 62%); }
+      .s-slide { align-items: center; padding: 50px 0 40px 22px; }
+      .s-col, .s-col.wide { width: 46vw; max-width: none; }
+      .s-title { font-size: 24px; margin-bottom: 8px; } .s-label { margin-bottom: 8px; }
+      .s-num { font-size: 40px; } .s-p { font-size: 13.5px; margin-bottom: 6px; } .s-more, .s-src { display: none; }
+      .s-dots { display: none; } .s-hint { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { .s-bar i, .s-dots button i { transition: none; } }
+    .s-slide.leaving .s-col { pointer-events: none; }
+    .s-big[hidden] { display: none; }
+    .s-slide[data-i="0"] .s-col { animation: s-show 0s linear 2.5s both; }
+    @keyframes s-show { from { opacity: 0; } to { opacity: 1; } }
+    .s-chart text.big { font-size: 15px; font-weight: 650; fill: var(--s-ink); }
+    .s-chart .bar .b, .s-chart .row .b { transition: fill-opacity .2s; }
+    .s-chart .bar:hover .b, .s-chart .row:hover .b, .s-chart .row.on .b { fill-opacity: 1; }
+    .s-chart .row:hover text.lab, .s-chart .row.on text.lab { fill: var(--s-ink); }
+    .s-chart .row:focus { outline: none; } .s-chart .row:focus-visible rect:first-child { stroke: rgba(255,255,255,.5); }
+    .s-chart circle[data-tip] { transition: r .15s; } .s-chart circle[data-tip]:hover { stroke: #fff; }
+    .s-fun { display: grid; gap: 9px; margin: 4px 0 6px; }
+    .s-fun .r { display: grid; grid-template-columns: 74px 1fr; column-gap: 14px; row-gap: 5px; align-items: baseline; }
+    .s-fun .n { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; text-align: right; color: var(--s-ink); }
+    .s-fun .t { font-size: 13.5px; color: var(--s-ink2); }
+    .s-fun .trk { grid-column: 2; height: 5px; border-radius: 3px; background: rgba(255,255,255,.08); overflow: hidden; }
+    .s-fun .trk i { display: block; height: 100%; min-width: 3px; border-radius: 3px; background: var(--s-lot); }
+    .s-fun .r.last .n { color: #a9d4e6; } .s-fun .r.last .trk i { background: #a9d4e6; } .s-fun .r.last .t { color: var(--s-ink); }
+    .s-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+    .s-chips span { font-size: 12.5px; color: var(--s-ink2); padding: 6px 11px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); }
+    .s-chips b { color: var(--s-ink); font-variant-numeric: tabular-nums; }
+    @media (max-width: 760px) {
+      .s-fun { gap: 5px; } .s-fun .r { grid-template-columns: 58px 1fr; column-gap: 10px; row-gap: 3px; } .s-fun .n { font-size: 16px; } .s-fun .t { font-size: 12px; }
+      .s-chips span { font-size: 11.5px; padding: 4px 9px; }
+    }
+    @media (max-height: 860px) and (min-width: 761px) { .s-fun { gap: 6px; } .s-fun .n { font-size: 18px; } }
 
     /* ---------- chrome ---------- */
     .ui { opacity: 0; pointer-events: none; transition: opacity .6s ease .25s; }
@@ -255,8 +373,6 @@
 
     /* ---------- mobile ---------- */
     @media (max-width: 760px) {
-      .hero { padding: 20px; } .hero h1 { font-size: 46px; margin: 10px 0 16px; } .lede { font-size: 16px; margin-bottom: 22px; }
-      .finding { padding: 12px 14px; gap: 10px; } .finding .n { font-size: 32px; } .finding .t { font-size: 13px; }
       .topbar { top: 10px; left: 12px; right: 12px; } .brand span { display: none; } .brand b { font-size: 14px; }
       .pill { padding: 7px 9px; font-size: 12px; } .pill.wide { display: none; }
       .panel { top: auto; left: 0; right: 0; bottom: 0; width: auto; height: var(--drawer-h, 46vh); border-radius: 24px 24px 0 0;
@@ -279,7 +395,6 @@
       .tip { display: none; }
     }
     @media (max-height: 520px) and (orientation: landscape) {
-      .hero h1 { font-size: 38px; margin: 6px 0 10px; } .lede { margin-bottom: 14px; font-size: 14px; } .finding { margin-bottom: 14px; } .logo, .meta { display: none; }
       .panel { top: 56px; left: 10px; right: auto; bottom: 10px; width: 300px; height: auto; border-radius: 20px; }
       .handle { display: none; } .pbody { padding: 14px 16px; }
       .rail { left: 320px; right: 10px; bottom: 10px; border-radius: 20px; } .railtop { display: none; }
@@ -290,18 +405,35 @@
 <body>
   <div id="map" aria-label="Map of U.S. downtowns and surface parking lots"></div>
 
-  <section class="hero" id="hero" aria-label="Introduction">
+  <section class="story" id="story" aria-label="Guided story: downtown parking, transit and policy" aria-roledescription="carousel">
+    <div class="s-shade"></div>
     <div class="progress" id="progress"></div>
-    <div class="hero-inner">
-      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1c1c1f"/><g fill="#f5f5f7" fill-opacity=".35"><rect x="6" y="6" width="6" height="6" rx="1.5"/><rect x="13" y="6" width="6" height="6" rx="1.5"/><rect x="20" y="6" width="6" height="6" rx="1.5"/><rect x="6" y="13" width="6" height="6" rx="1.5"/><rect x="20" y="13" width="6" height="6" rx="1.5"/><rect x="6" y="20" width="6" height="6" rx="1.5"/><rect x="13" y="20" width="6" height="6" rx="1.5"/></g><rect x="13" y="13" width="13" height="13" rx="2" fill="#e9a577"/></svg>
-      <p class="eyebrow">Urban research project</p>
-      <h1>Downtown <b>Parking</b> Footprint</h1>
-      <p class="lede">A map of how much downtown land U.S. cities give to surface parking, measured lot by lot from open data. Each lot is also screened as a possible redevelopment candidate.</p>
-      <div class="finding" id="finding" hidden><span class="n" id="finding-n">0%</span><span class="t" id="finding-t"></span></div>
-      <div><button class="cta" id="enter">Explore the map</button></div>
-      <p class="hint"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg> <span class="k-desk">Scroll or press Enter</span><span class="k-touch">Swipe up or tap the button</span></p>
-      <p class="meta">Data: OpenStreetMap contributors (lots fetched 2026-11-18 to 2026-11-22) · U.S. Census Bureau LEHD LODES 8 (jobs)<br>Figures are measurements of mapped lots and screening results, not recommendations.</p>
+    <div class="s-bar" aria-hidden="true"><i id="s-bar"></i></div>
+    <header class="s-top">
+      <span class="s-brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1c1c1f"/><g fill="#f5f5f7" fill-opacity=".35"><rect x="6" y="6" width="6" height="6" rx="1.5"/><rect x="13" y="6" width="6" height="6" rx="1.5"/><rect x="20" y="6" width="6" height="6" rx="1.5"/><rect x="6" y="13" width="6" height="6" rx="1.5"/><rect x="20" y="13" width="6" height="6" rx="1.5"/><rect x="6" y="20" width="6" height="6" rx="1.5"/><rect x="13" y="20" width="6" height="6" rx="1.5"/></g><rect x="13" y="13" width="13" height="13" rx="2" fill="#e9a577"/></svg><span>Downtown Parking Footprint</span></span>
+      <button class="s-glass s-skip" id="s-skip">Skip to the map</button>
+    </header>
+    <div class="s-stage" id="s-stage">
+      <article class="s-slide on" data-i="0">
+        <div class="s-col">
+          <p class="s-label" style="--c:#8fcbff">Urban data story · 50 U.S. downtowns</p>
+          <h1 class="s-title">How much of downtown is a parking lot?</h1>
+          <div class="s-big" id="s-cover-big" hidden><span class="s-num" id="s-cover-n">0</span><span class="s-unit" id="s-cover-u"></span></div>
+          <p class="s-p">A lot-by-lot measurement of surface parking in 50 U.S. downtowns from open data, read against rail transit and parking policy.</p>
+          <div class="s-btns"><button class="s-glass s-btn primary" data-act="next">Start the story <svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button><button class="s-glass s-btn" data-act="map">Open the map</button></div>
+          <p class="s-src" id="s-cover-src">OpenStreetMap lots fetched 2026-11-18 to 2026-11-22 · U.S. Census LODES 8 jobs · Parking Reform Network policy data</p>
+        </div>
+      </article>
     </div>
+    <nav class="s-dots" id="s-dots" aria-label="Story slides"></nav>
+    <div class="s-ctl s-glass" role="group" aria-label="Slide controls">
+      <button id="s-prev" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <span class="s-count" id="s-count" aria-live="polite"><b>1</b> / 13</span>
+      <button id="s-next" aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+    <p class="s-hint" id="s-hint"><span class="k-desk">Scroll, press <kbd>Space</kbd> or <kbd>→</kbd> · <kbd>F</kbd> full screen</span><span class="k-touch">Swipe up for the next slide</span></p>
+    <p class="s-attr">Map © <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> · Data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></p>
+    <div class="s-tip" id="s-tip" role="tooltip"></div>
   </section>
 
   <header class="topbar ui">
@@ -310,7 +442,7 @@
       <b>Downtown Parking</b> <span>Footprint</span>
     </button>
     <nav class="nav glass">
-      <button class="pill" id="intro">Intro</button>
+      <button class="pill" id="intro">Story</button>
       <button class="pill" data-sheet="method">Method</button>
       <button class="pill" data-sheet="limits">Limitations</button>
       <button class="pill wide" data-sheet="about">About</button>
@@ -362,11 +494,11 @@
       </g>
     </svg>
     <h4>Downtown boundary (one rule for every city)</h4>
-    <p>Downtown is where jobs are most concentrated. Jobs per census block come from the U.S. Census Bureau's <span class="term" data-tip="LEHD Origin-Destination Employment Statistics: where jobs are located, by census block.">LODES</span> 8 data (workplace area characteristics, all jobs; 2023, or 2021 for Michigan). Each block's jobs go to a 250 m grid cell, and each cell's density is the mean of its 3 × 3 neighbourhood in jobs per acre.</p>
+    <p>Downtown is where jobs are most concentrated. Jobs per census block come from the U.S. Census Bureau's <span class="term" data-tip="LEHD Origin-Destination Employment Statistics: where jobs are located, by census block.">LODES</span> 8 data (workplace area characteristics, all jobs; 2023, or 2021 for Michigan). Each block's jobs go to a 250 m grid cell, and each cell's density is the mean of its 3 × 3 neighborhood in jobs per acre.</p>
     <p>Downtown is the connected group of cells with at least <b>25 jobs per acre</b> that contains the densest cell within 3 km of city hall; enclosed gaps are filled. That densest cell is the <b>downtown core</b> used in Question 2. <b>Exception:</b> New York uses all of Manhattan, with its core at Grand Central.</p>
     <h4>Question 1 · Footprint (measurement)</h4>
     <ul>
-      <li><b>Surface lots:</b> <span class="term" data-tip="OpenStreetMap: a free, volunteer-built map of the world.">OSM</span> areas tagged <code>amenity=parking</code> with <code>parking=surface</code> or no parking type. Multi-storey and rooftop garages are shown in grey and not counted; underground and street parking are excluded.</li>
+      <li><b>Surface lots:</b> <span class="term" data-tip="OpenStreetMap: a free, volunteer-built map of the world.">OSM</span> areas tagged <code>amenity=parking</code> with <code>parking=surface</code> or no parking type. Multi-story and rooftop garages are shown in grey and not counted; underground and street parking are excluded.</li>
       <li><b>Parking area</b> counts only the part of each lot inside the boundary. <b>Share</b> = parking area ÷ downtown area (cells × 250 m × 250 m, including streets and parks).</li>
       <li><b>Size groups</b> use each lot's full area. 1 acre = 43,560 sq ft. A U.S. football field with end zones is 1.32 acres (360 × 160 ft).</li>
     </ul>
@@ -374,14 +506,28 @@
     <table>
       <tr><th>Check</th><th>Default threshold (adjustable on the map)</th><th>Source</th></tr>
       <tr><td>Size</td><td>Lot ≥ 1.5 acres</td><td>OSM</td></tr>
-      <tr><td>Near the core</td><td>Lot centre ≤ 0.5 mile from the downtown core</td><td>LODES + OSM</td></tr>
+      <tr><td>Near the core</td><td>Lot center ≤ 0.5 mile from the downtown core</td><td>LODES + OSM</td></tr>
       <tr><td>Transit access</td><td>Any stop ≤ 0.25 mile (or rail only)</td><td>OSM</td></tr>
       <tr><td>Dense surroundings</td><td>Building coverage within 0.25 mile, excluding the lot, above the downtown median</td><td>OSM buildings</td></tr>
       <tr><td>Zoning</td><td>Not verified in this version</td><td>—</td></tr>
     </table>
     <p>The <span class="term" data-tip="How many of the four checks a lot passes at the current thresholds (0–4).">score</span> is the number of the four checks a lot passes. A lot is listed when it passes every check that is switched on. These are screening results; they do not say a lot can or should be redeveloped.</p>
-    <h4>Course methods used</h4>
+    <h4>Rail transit: 5- and 10-minute walk zones</h4>
+    <p>Stations come from OpenStreetMap (fetched Dec 2026): metro, light-rail and commuter-rail stations and people movers within 850 m of each downtown. Streetcar stops are shown as hollow dots but not counted; Amtrak-only stations, heritage and unbuilt lines and private systems are left out; same-name stations within 350 m are merged. Cleveland's Waterfront Line is left out because it runs only on Browns game days. Walk zones are straight-line circles of <b>400 m</b> (about a 5-minute walk) and <b>800 m</b> (10 minutes) around every station, merged and clipped to the downtown boundary. Lot polygons are merged as well, so overlapping lots count once. Each station also gets its own 400 m figure; those circles overlap, so station figures do not add up.</p>
+    <h4>Parking rules</h4>
+    <p>Reform records come from the Parking Reform Network's <a href="https://parkingreform.org/mandates-map/" target="_blank" rel="noopener">Parking Reform Map</a> (MIT License), reforms adopted as of Dec 20, 2026. Each city is classed by the strongest reform that covers its downtown: minimum parking requirements removed (citywide or for the city center), removed only near transit, reduced, or still required. Parking maximums are listed separately. Ending a requirement does not remove existing lots.</p>
+    <h4>Patterns and robustness</h4>
     <ul>
+      <li><b>Correlations:</b> Spearman rank correlation between each downtown's parking share and five possible drivers, with 95% intervals from 2,000 bootstrap resamples (table below). Manhattan is left out of the job-density test because its boundary is the whole borough.</li>
+      <li><b>Policy comparison:</b> difference in median share between cities that removed minimums citywide and the rest, tested by shuffling the labels 10,000 times. Observational data: it cannot show cause.</li>
+      <li><b>Boundary sensitivity:</b> every downtown shrunk and grown by one 250 m cell, and measured on PRN's boundaries; the ranks are compared with the site's ranking.</li>
+    </ul>
+    <p id="plansum" class="caption"></p>
+    <table id="corrtable"></table>
+    <p class="note">Script: <code>python/transit_planning.py</code> (writes <code>data/transit.json</code> and <code>data/planning.json</code>); station query and cleanup rules: <code>tools/rail_stations.mjs</code>.</p>
+    <h4>Methods used</h4>
+    <ul>
+      <li><b>Statistics:</b> rank correlation, bootstrap confidence intervals, permutation tests and sensitivity analysis, all in Python (NumPy, Shapely).</li>
       <li><b>Vector GIS:</b> polygon clipping, areas in a local projection, buffers and nearest-distance queries.</li>
       <li><b>Spatial aggregation:</b> block-level jobs gridded and smoothed to define every downtown with one rule.</li>
       <li><b>Deep learning (U-Net):</b> a segmentation model with a pretrained MobileNet encoder (0.86 M parameters), trained in the browser with TensorFlow.js on the GPU (WebGL) on NAIP aerial tiles, first with the OSM lots as labels, then over eight rounds of human review (table below). Each round the model proposed unmapped lots, a person marked them, and the answers became training data. Building footprints, streets, parks and industrial or rail land from OSM were added as negative examples, NAIP's near-infrared band removes trees, and outlines are fitted as right-angle shapes in each lot's own orientation. Only lots a person confirmed with a fitting outline are shown (dashed) and reported separately.</li>
@@ -421,7 +567,7 @@ sv.addEventListener('mouseleave',hide);document.addEventListener('click',functio
     <table id="benchtable"></table>
     <p class="note">PRN figures are published as whole percentages, so ties are common. Remaining gaps are mostly lots PRN traced by hand that OpenStreetMap lacks (e.g. Orlando, Las Vegas). Script: <code>python/prn_benchmark.py</code>; PRN data (MIT License) in <code>raw/prn/</code>.</p>
     <h4>Reproducibility</h4>
-    <p><code>python/fetch_data.py</code> re-downloads LODES and OSM; <code>python/build_data.py</code> computes every figure and writes <code>data/manifest.json</code> (counts, totals and SHA-256 of each file). Build 2026-12-04.</p>
+    <p><code>python/fetch_data.py</code> re-downloads LODES and OSM; <code>python/build_data.py</code> computes every figure and writes <code>data/manifest.json</code> (counts, totals and SHA-256 of each file). Build 2026-12-25.</p>
   </div></section>
 
   <section class="sheet" id="sheet-limits"><div class="body glass">
@@ -429,10 +575,13 @@ sv.addEventListener('mouseleave',hide);document.addEventListener('click',functio
     <p class="eyebrow">Limitations</p><h3>What these numbers cannot tell you</h3>
     <ul>
       <li><b>Lower bound.</b> Only lots mapped in OpenStreetMap are counted, and coverage differs by city (table below). A U-Net model on aerial imagery proposes unmapped lots; lots a person confirmed are shown dashed and reported as a separate figure. Lots a reviewer confirmed but whose outline was marked inaccurate, and any unreviewed proposals of the final model, are shown only on request (dotted) and only widen an estimated range (unreviewed proposals counted at the 92% rate of real lots measured in the strictest review). They never enter the main figure. A final city-wide run of the model found no confident proposals beyond lots already mapped, confirmed or reviewed.</li>
-      <li><b>Model limits.</b> The model learns from OSM, so its labels contain the same gaps; its held-out pixel IoU is 0.32 and it misses about half of small lots. Its output is a list of proposals, not a measurement.</li>
+      <li><b>Model limits.</b> The model learns from OSM, so its labels contain the same gaps; in cities it never saw, its pixel IoU is 0.32 and it finds 54% of mapped lots of a quarter acre or more (70% of lots over an acre). Its output is a list of proposals, not a measurement.</li>
       <li><b>Denominator.</b> Downtown area includes streets, parks and some water at the edges, so the share is of all downtown land, not of buildable parcels.</li>
       <li><b>Boundary rule.</b> A different job-density threshold or cell size gives different boundaries. Manhattan is a special case.</li>
       <li><b>Transit.</b> Bus stops are dense downtown, so "any stop" passes for most lots; "rail only" is stricter.</li>
+      <li><b>Walk zones are straight lines.</b> The 400 m and 800 m circles ignore the street network and barriers, and a station with infrequent trains counts the same as a busy one.</li>
+      <li><b>Stations as mapped.</b> The station list comes from OpenStreetMap; obvious errors (museum railways, unbuilt lines, a private subway) were removed by hand, others may remain.</li>
+      <li><b>Policy records</b> come from one tracker and give adoption dates only. Whether a reform changed what was built is not measured, and 50 cities are too few for causal claims.</li>
       <li><b>Building coverage</b> depends on how completely OSM maps buildings in each city.</li>
       <li><b>Not verified:</b> zoning, ownership, contamination, historic status, leases, and whether a lot serves a nearby use. A candidate is not a feasible site.</li>
       <li><b>No occupancy.</b> Whether a lot is full or empty cannot be read from OSM or aerial imagery.</li>
@@ -446,17 +595,31 @@ sv.addEventListener('mouseleave',hide);document.addEventListener('click',functio
     <button class="btn close" data-close>Close</button>
     <p class="eyebrow">About</p><h3>Downtown Parking Footprint</h3>
     <p>American downtowns devote a large amount of central land to surface parking. This project measures that land in major U.S. downtowns and screens individual lots as candidates for future redevelopment, to give city building a direction backed by evidence.</p>
-    <p><a href="data/summary.csv" download>Download the city summary (CSV)</a> · <a href="data/manifest.json" target="_blank" rel="noopener">Data manifest</a></p>
+    <p>By <b>Terry Xu</b>, urban spatial analytics, University of Pennsylvania. The <a href="case-study/">case study</a> explains the questions, the decisions behind the data, what did not work and which parts were done how.</p>
+    <p><a href="data/summary.csv" download>Download the city summary (CSV)</a> · <a href="data/manifest.json" target="_blank" rel="noopener">Data manifest</a> · <a href="https://github.com/terryboxuanxu/downtown-parking-footprint" target="_blank" rel="noopener">Code on GitHub</a></p>
     <h4>Data and credits</h4>
     <ul>
       <li>Parking lots, buildings and transit stops © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, Open Database License (ODbL).</li>
       <li>Jobs: U.S. Census Bureau, <a href="https://lehd.ces.census.gov/data/" target="_blank" rel="noopener">LEHD Origin-Destination Employment Statistics</a> (LODES 8).</li>
+      <li>Parking reforms and benchmark boundaries: <a href="https://parkingreform.org" target="_blank" rel="noopener">Parking Reform Network</a> (MIT License). Aerial imagery for the model: USDA NAIP.</li>
+      <li>Story animation: <a href="https://gsap.com" target="_blank" rel="noopener">GSAP</a> (free Standard License), included in the site.</li>
       <li>Base map: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © OpenMapTiles, data © OpenStreetMap. Rendering: <a href="https://maplibre.org" target="_blank" rel="noopener">MapLibre GL JS</a>.</li>
     </ul>
-    <p style="font-size:12px;color:var(--ink-3)">Build 2026-12-04 · Lots fetched 2026-11-18 to 2026-11-22</p>
+    <p style="font-size:12px;color:var(--ink-3)">Build 2026-12-25 · Lots fetched 2026-11-18 to 2026-11-22</p>
   </div></section>
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" crossorigin></script>
-  <script src="app.js?v=0ed6e98b27"></script>
+  <script>
+    // Visit counts with GoatCounter (free, no cookies). Empty code = off: nothing is loaded or sent.
+    window.DPF_GOATCOUNTER = '';
+    window.DPFTrack = function (name) { try { if (window.goatcounter && window.goatcounter.count) { window.goatcounter.count({ path: name, title: name, event: true }); } } catch (e) {} };
+    if (window.DPF_GOATCOUNTER) { var gc = document.createElement('script'); gc.async = true; gc.src = 'https://gc.zgo.at/count.js'; gc.setAttribute('data-goatcounter', 'https://' + window.DPF_GOATCOUNTER + '.goatcounter.com/count'); document.head.appendChild(gc); }
+  </script>
+  <script src="vendor/gsap/gsap.min.js"></script>
+  <script src="vendor/gsap/Observer.min.js"></script>
+  <script src="vendor/gsap/SplitText.min.js"></script>
+  <script src="vendor/gsap/DrawSVGPlugin.min.js"></script>
+  <script src="app.js?v=7ea58cc3df"></script>
+  <script src="story.js?v=a95eb4b796"></script>
 </body>
 </html>

@@ -8,4 +8,7 @@ Copyright (c) 2023 ParkingReformNetwork.
 - `city-stats.json`: PRN's published parking percentage for those 49 cities.
 - `city-stats-all.json`: PRN's published percentage for all 108 cities (for national rank).
 
-Used only by `python/prn_benchmark.py`.
+Used by `python/prn_benchmark.py` and `python/transit_planning.py`.
+- `reforms.json`: parking-policy records for our 50 cities from PRN's reform map
+  (https://github.com/ParkingReformNetwork/reform-map, commit 2c4a30d, 2026-12-20, `data/core.json`, MIT License): removed minimums (`rm_min`),
+  reduced minimums (`reduce_min`), parking maximums (`add_max`), with status, scope and date where known.

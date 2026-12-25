@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Case study · Downtown Parking Footprint</title>
+  <meta name="description" content="Case study: measuring surface parking in 50 U.S. downtowns from open data, and reading it against rail transit and parking policy. Questions, decisions, results, what did not work and next steps.">
+  <meta property="og:title" content="Case study · Downtown Parking Footprint">
+  <meta property="og:image" content="https://terryboxuanxu.github.io/downtown-parking-footprint/img/og.jpg">
+  <meta name="theme-color" content="#04070d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231c1c1f'/%3E%3Cg fill='%23f5f5f7' fill-opacity='.35'%3E%3Crect x='6' y='6' width='6' height='6' rx='1.5'/%3E%3Crect x='13' y='6' width='6' height='6' rx='1.5'/%3E%3Crect x='20' y='6' width='6' height='6' rx='1.5'/%3E%3Crect x='6' y='13' width='6' height='6' rx='1.5'/%3E%3Crect x='20' y='13' width='6' height='6' rx='1.5'/%3E%3Crect x='6' y='20' width='6' height='6' rx='1.5'/%3E%3Crect x='13' y='20' width='6' height='6' rx='1.5'/%3E%3C/g%3E%3Crect x='13' y='13' width='13' height='13' rx='2' fill='%23e9a577'/%3E%3C/svg%3E">
+  <style>
+    :root { --bg: #04070d; --ink: #f5f7fa; --ink2: #cfd8e3; --ink3: #9ba7b6; --blue: #8fcbff; --warm: #ffc98a; --risk: #ff9a66; --lot: #e9a577;
+      --line: rgba(255,255,255,.1); --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    * { box-sizing: border-box; }
+    html { background: var(--bg); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+    body { margin: 0; }
+    a { color: var(--blue); text-underline-offset: 3px; }
+    .wrap { width: min(760px, 100% - 40px); margin: 0 auto; }
+    header.top { position: sticky; top: 0; z-index: 5; background: rgba(4,7,13,.82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 56px; width: min(1040px, 100% - 40px); }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--ink3); text-decoration: none; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; }
+    .brand svg { width: 22px; height: 22px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.06);
+      color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 600; transition: background .2s, border-color .2s; }
+    .btn:hover { background: rgba(255,255,255,.13); border-color: rgba(255,255,255,.3); }
+    .btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .btn.sm { padding: 7px 14px; font-size: 13px; }
+    .hero { padding: 84px 0 34px; }
+    .label { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; font-size: 12px; font-weight: 650; letter-spacing: .16em; text-transform: uppercase; color: var(--c, var(--blue)); }
+    .label::before { content: ""; width: 20px; height: 2px; background: currentColor; border-radius: 1px; }
+    h1 { font-size: clamp(40px, 6vw, 64px); line-height: 1.02; letter-spacing: -0.045em; font-weight: 700; margin: 0 0 18px; text-wrap: balance; }
+    .lede { font-size: 20px; line-height: 1.5; color: var(--ink2); margin: 0 0 18px; max-width: 640px; }
+    .by { font-size: 14px; color: var(--ink3); margin: 0 0 26px; }
+    .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+    .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; margin: 40px 0 10px; }
+    .tile { background: #070b13; padding: 18px 18px 16px; }
+    .tile .n { font-size: 34px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; background: linear-gradient(180deg, #fff 25%, var(--blue)); -webkit-background-clip: text; background-clip: text; color: transparent; font-variant-numeric: tabular-nums; }
+    .tile .t { font-size: 13px; line-height: 1.4; color: var(--ink2); margin-top: 8px; }
+    .tiles + .note { margin-bottom: 30px; }
+    section { padding: 34px 0 14px; border-top: 1px solid var(--line); }
+    h2 { font-size: clamp(26px, 3.4vw, 34px); line-height: 1.1; letter-spacing: -0.035em; font-weight: 700; margin: 0 0 16px; }
+    h3 { font-size: 17px; margin: 26px 0 8px; letter-spacing: -0.01em; }
+    p, li { font-size: 17px; line-height: 1.65; color: var(--ink2); }
+    p { margin: 0 0 14px; }
+    b, strong { color: var(--ink); font-weight: 600; }
+    ul { padding-left: 20px; margin: 0 0 14px; }
+    li { margin-bottom: 6px; }
+    .note { font-size: 13.5px; line-height: 1.55; color: var(--ink3); }
+    .role { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0 8px; }
+    .card { border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; background: rgba(255,255,255,.025); }
+    .card h3 { margin: 0 0 8px; font-size: 15px; color: var(--c, var(--ink)); }
+    .card ul { margin: 0; padding-left: 18px; } .card li { font-size: 15px; line-height: 1.55; }
+    .dec { counter-reset: d; list-style: none; padding: 0; margin: 10px 0 0; }
+    .dec > li { counter-increment: d; position: relative; padding: 0 0 18px 46px; margin: 0; }
+    .dec > li::before { content: counter(d); position: absolute; left: 0; top: 2px; width: 30px; height: 30px; border-radius: 999px; border: 1px solid rgba(143,203,255,.45); color: var(--blue);
+      display: grid; place-items: center; font-size: 13px; font-weight: 700; }
+    .dec .why { display: block; font-size: 15px; color: var(--ink3); margin-top: 2px; }
+    .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 18px; }
+    .flow span { font-size: 13.5px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink2); background: rgba(255,255,255,.03); }
+    .flow i { color: var(--ink3); font-style: normal; }
+    table { width: 100%; border-collapse: collapse; margin: 8px 0 16px; font-size: 14.5px; }
+    th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); color: var(--ink2); vertical-align: top; }
+    th { color: var(--ink3); font-weight: 500; font-size: 12.5px; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    footer { padding: 40px 0 70px; border-top: 1px solid var(--line); margin-top: 30px; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s cubic-bezier(.22,.8,.2,1); }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+    @media (max-width: 720px) {
+      .hero { padding: 54px 0 20px; } .lede { font-size: 18px; } p, li { font-size: 16px; }
+      .tiles { grid-template-columns: 1fr 1fr; } .tile .n { font-size: 28px; }
+      .role { grid-template-columns: 1fr; } .brand span { display: none; }
+      table { font-size: 13px; } th, td { padding: 7px 5px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top"><div class="wrap">
+    <a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1c1c1f"/><g fill="#f5f5f7" fill-opacity=".35"><rect x="6" y="6" width="6" height="6" rx="1.5"/><rect x="13" y="6" width="6" height="6" rx="1.5"/><rect x="20" y="6" width="6" height="6" rx="1.5"/><rect x="6" y="13" width="6" height="6" rx="1.5"/><rect x="20" y="13" width="6" height="6" rx="1.5"/><rect x="6" y="20" width="6" height="6" rx="1.5"/><rect x="13" y="20" width="6" height="6" rx="1.5"/></g><rect x="13" y="13" width="13" height="13" rx="2" fill="#e9a577"/></svg><span>Downtown Parking Footprint</span></a>
+    <a class="btn sm" href="../">Open the site</a>
+  </div></header>
+
+  <main class="wrap">
+    <div class="hero">
+      <p class="label">Case study</p>
+      <h1>How much of downtown is a parking lot?</h1>
+      <p class="lede">A lot-by-lot measurement of surface parking in 50 U.S. downtowns from open data, read against rail transit and parking policy, with an AI model to find lots the open map is missing.</p>
+      <p class="by">Terry Xu · Urban spatial analytics, University of Pennsylvania · Data as of December 2026</p>
+      <div class="btns"><a class="btn primary" href="../">See the story and the map</a><a class="btn" href="https://github.com/terryboxuanxu/downtown-parking-footprint" target="_blank" rel="noopener">Code and data on GitHub</a></div>
+      <div class="tiles reveal">
+        <div class="tile"><div class="n">5,407</div><div class="t">acres of mapped surface parking in 50 downtowns (13,346 lots)</div></div>
+        <div class="tile"><div class="n">8.9%</div><div class="t">of land in the median downtown is surface lots</div></div>
+        <div class="tile"><div class="n">30%</div><div class="t">of that parking is within a 5-minute walk (400 m) of rail</div></div>
+        <div class="tile"><div class="n">45 / 50</div><div class="t">downtowns have removed minimum parking requirements</div></div>
+      </div>
+      <p class="note">All figures are lower bounds: only lots mapped in OpenStreetMap are counted in the main measurement.</p>
+    </div>
+
+    <section class="reveal">
+      <p class="label" style="--c:#e9a577">1 · Problem</p>
+      <h2>Downtown land is scarce, and a lot of it is parked on</h2>
+      <p>U.S. downtowns are where land is most valuable and transit is best, yet surface lots still cover whole blocks. City staff and advocates often cite one national map, but there was no open, repeatable measurement that compares downtowns with one rule, says where the lots sit relative to rail, and connects them to the parking rules each city has changed.</p>
+      <p>The project asks three questions: <b>how much</b> downtown land is surface parking, <b>where</b> it is relative to rail transit, and <b>which lots</b> are worth a closer look for redevelopment, with each city's parking policy as context.</p>
+    </section>
+
+    <section class="reveal">
+      <p class="label">2 · My role</p>
+      <h2>Research design, data decisions and checking</h2>
+      <p>This was an independent project, begun as a course project in a Penn MUSA course on AI for urban sustainability and extended afterwards. The code was written with an AI coding assistant under my direction; the work below is mine, and I can explain each step and its limits.</p>
+      <div class="role">
+        <div class="card" style="--c:#8fcbff"><h3>What I did</h3><ul>
+          <li>Framed the questions and the scope (50 downtowns, surface lots, a lower bound)</li>
+          <li>Chose the data sources and the rules: the downtown boundary, the screening checks, the walk distances, the policy classes</li>
+          <li>Reviewed the model's proposals by hand over 8 rounds</li>
+          <li>Checked outputs city by city and against an outside benchmark</li>
+          <li>Wrote the interpretation, the limits and this page</li></ul></div>
+        <div class="card" style="--c:#9ba7b6"><h3>Built with AI-assisted coding</h3><ul>
+          <li>Python data pipeline (Shapely, NumPy) and statistics</li>
+          <li>In-browser U-Net training with TensorFlow.js</li>
+          <li>The website: MapLibre GL map and the animated story (GSAP)</li>
+          <li>Data fetches from OpenStreetMap and the Census Bureau</li></ul></div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <p class="label">3 · Data and method</p>
+      <h2>Open data, one rule for every city</h2>
+      <div class="flow"><span>LODES jobs</span><i>→</i><span>downtown boundary</span><i>→</i><span>OSM lots</span><i>→</i><span>share of land</span><i>→</i><span>rail walk zones</span><i>→</i><span>policy context</span><i>→</i><span>screening</span></div>
+      <ul>
+        <li><b>Downtown:</b> census-block jobs (LEHD LODES 8) on a 250 m grid; downtown is the connected area at 25 or more jobs per acre around the densest cell near city hall.</li>
+        <li><b>Parking:</b> OpenStreetMap surface lots, clipped to the boundary; garages, underground and street parking excluded.</li>
+        <li><b>Transit:</b> OpenStreetMap metro, light-rail, commuter-rail and people-mover stations; 400 m and 800 m straight-line walk zones, merged so nothing is counted twice.</li>
+        <li><b>Policy:</b> the Parking Reform Network's reform records, classed by the strongest reform covering downtown.</li>
+        <li><b>Statistics:</b> Spearman rank correlations with bootstrap intervals, a permutation test for the policy comparison, and a boundary sensitivity test.</li>
+        <li><b>Gap-filling:</b> a U-Net segmentation model on USDA NAIP aerial imagery proposes lots that the open map lacks; only lots a reviewer confirmed are reported, and separately.</li>
+      </ul>
+    </section>
+
+    <section class="reveal">
+      <p class="label">4 · Key decisions</p>
+      <h2>The choices that shape the numbers</h2>
+      <ol class="dec">
+        <li><b>One job-density rule instead of city-drawn downtowns.</b><span class="why">City boundaries differ in size and purpose. A single rule keeps 50 cities comparable. Check: growing or shrinking every boundary by one cell keeps rank agreement at 0.96 and 0.87.</span></li>
+        <li><b>A lower bound from open data, with AI lots kept separate.</b><span class="why">Anyone can rerun the main figure. The model's confirmed lots (534 lots, 647 acres) are shown dashed and never mixed into it.</span></li>
+        <li><b>Replicate the national benchmark instead of tuning to it.</b><span class="why">An early idea was to adjust the method until the ranking matched the Parking Reform Network's. Instead I reproduced their method on this data: rank agreement 0.86, and the remaining gaps are mostly lots they drew by hand that the open map lacks.</span></li>
+        <li><b>Walk zones at 400 m and 800 m, rapid rail only.</b><span class="why">These are common planning rules of thumb for a 5- and 10-minute walk. Streetcar stops are shown but not counted; Amtrak-only stations and a game-day-only line are left out.</span></li>
+        <li><b>Policy as context, not cause.</b><span class="why">With 50 cities and most citywide reforms adopted since 2021, the data can describe where rules changed, not prove that a reform changed land use.</span></li>
+        <li><b>Screening, not recommendations.</b><span class="why">The four checks (size, distance to the job core, a transit stop nearby, dense surroundings) are adjustable on the map. Zoning, ownership and contamination are not checked.</span></li>
+      </ol>
+    </section>
+
+    <section class="reveal">
+      <p class="label" style="--c:#ffc98a">5 · Results</p>
+      <h2>What the data shows</h2>
+      <ul>
+        <li><b>Footprint.</b> 5,407 acres of surface lots in 50 downtowns. The median downtown gives 8.9% of its land to them; Albuquerque (20.0%), Birmingham (19.3%) and St. Louis (17.9%) give the most.</li>
+        <li><b>Transit.</b> 30% of downtown surface parking (1,605 acres) is within 400 m of a rail station and 53% within 800 m; 40% with streetcar stops. 18 of the 50 downtowns have no rapid-rail station.</li>
+        <li><b>Station areas.</b> Around Ball Arena–Elitch Gardens in Denver, 38.5 acres of the 400 m circle (31%) are surface lots. St. Louis has three of the six heaviest station areas.</li>
+        <li><b>Policy.</b> 45 downtowns have removed parking minimums and 3 more removed them near transit; 17 cities have removed them citywide, 14 since 2017. 31 cities have adopted parking maximums in at least part of the city.</li>
+        <li><b>Patterns.</b> Parking share falls as job density rises (Spearman ρ = −0.50, 95% interval −0.69 to −0.24, 49 cities). Cities with citywide removal have a median share of 7.8% against 9.4% elsewhere, a gap that could be chance (p = 0.20).</li>
+        <li><b>Screening.</b> Of 13,346 lots, 98 pass all four default checks.</li>
+      </ul>
+      <table>
+        <tr><th>Check</th><th>Result</th><th class="num">Value</th></tr>
+        <tr><td>Rank agreement with the Parking Reform Network (their method on this data)</td><td>Spearman</td><td class="num">0.86</td></tr>
+        <tr><td>Same, using this site's own measure</td><td>Spearman</td><td class="num">0.68</td></tr>
+        <tr><td>Boundaries grown by one 250 m cell</td><td>Spearman vs. site ranking</td><td class="num">0.96</td></tr>
+        <tr><td>Boundaries shrunk by one cell</td><td>Spearman vs. site ranking</td><td class="num">0.87</td></tr>
+        <tr><td>Measured on PRN's boundaries (49 cities)</td><td>Spearman vs. site ranking</td><td class="num">0.84</td></tr>
+      </table>
+    </section>
+
+    <section class="reveal">
+      <p class="label" style="--c:#ff9a66">6 · What did not work</p>
+      <h2>Dead ends and fixes</h2>
+      <ul>
+        <li><b>The first model mostly proposed things that were not lots.</b> Only 43% of round-1 proposals were real; rooftops, rail yards and industrial land looked like parking. Adding building footprints and industrial and rail land as negative examples, and removing trees with the near-infrared band, raised it to 92% by round 8.</li>
+        <li><b>Outlines stayed hard.</b> About 60% of real lots got an outline a strict reviewer accepted. Diagonal cuts were the worst (38%), so the final model keeps rectangles and right-angle shapes only.</li>
+        <li><b>The model cannot measure on its own.</b> In cities it never saw, its pixel overlap (IoU) is 0.32 and it finds only 54% of mapped lots of a quarter acre or more (70% of lots over an acre), so it is used to propose lots for review, not to count them.</li>
+        <li><b>Station data needed cleaning.</b> The open map lists museum railways, unbuilt lines, a private subway and a line that runs only on game days as stations; each was found and removed by hand.</li>
+        <li><b>Policy did not explain the numbers.</b> The citywide-removal gap is not distinguishable from chance. That is a finding, not a failure: existing lots outlast the rules that required them.</li>
+      </ul>
+    </section>
+
+    <section class="reveal">
+      <p class="label">7 · Limits</p>
+      <h2>What the numbers cannot tell you</h2>
+      <p>The measurement counts only mapped lots, and OpenStreetMap coverage varies by city. Walk zones are straight-line circles that ignore streets and train frequency. Nothing here measures occupancy, ownership, zoning or prices, and a screening candidate is a lot to look at, not a feasible site. The full list is on the site under Limitations.</p>
+    </section>
+
+    <section class="reveal">
+      <p class="label" style="--c:#ffc98a">8 · Next steps</p>
+      <h2>Where this could go</h2>
+      <ul>
+        <li><b>Walking distance on the street network</b> instead of circles, and <b>service frequency from GTFS</b>, so a station with trains every five minutes counts for more than one with hourly service.</li>
+        <li><b>Parcels, zoning and assessed land value</b> from city open data for the 98 candidates.</li>
+        <li><b>Change over time:</b> older map snapshots and imagery to see whether lots near new stations, or after a reform, are being built on.</li>
+        <li><b>A short usability test</b> with five people (script in the repository) to see whether the story and the map answer their questions.</li>
+      </ul>
+    </section>
+
+    <section class="reveal">
+      <p class="label">9 · Reproducibility</p>
+      <h2>Rerun it</h2>
+      <p>Every figure comes from scripts in the repository: <code>python/build_data.py</code> (measurement and screening), <code>python/transit_planning.py</code> (walk zones, policy and statistics), <code>python/prn_benchmark.py</code> (benchmark) and <code>notebooks/analysis.ipynb</code> (the main tables again with pandas, GeoPandas and DuckDB SQL). Data files and their checksums are listed in <a href="../data/manifest.json">the data manifest</a>; the city summary is a <a href="../data/summary.csv" download>CSV download</a>.</p>
+    </section>
+  </main>
+
+  <footer><div class="wrap">
+    <p class="note">Data: OpenStreetMap contributors (ODbL; lots fetched 2026-11-18 to 2026-11-22, stations Dec 2026) · U.S. Census Bureau LEHD LODES 8 · Parking Reform Network (MIT License) · USDA NAIP imagery. Page built 2026-12-25.</p>
+    <div class="btns" style="margin-top:14px"><a class="btn sm" href="../">Back to the site</a><a class="btn sm" href="https://github.com/terryboxuanxu/downtown-parking-footprint" target="_blank" rel="noopener">GitHub</a></div>
+  </div></footer>
+  <script>
+    (function () {
+      var els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+      els.forEach(function (e) { io.observe(e); });
+    })();
+  </script>
+</body>
+</html>
